@@ -90,11 +90,13 @@ def action(i, a):
 
 def gallery(items):
     cols = [[], [], []]
-    for i, it in enumerate(items):
+    pic = lambda n, a: '<img loading="lazy" src="%s" alt="%s">' % (n, e(a))
+    wide = "".join(pic(n, a) for n, a, w in items if w)
+    for i, it in enumerate([(n, a) for n, a, w in items if not w]):
         cols[i % 3].append(it)
-    out = ""
+    out = '<div class="wide">%s</div>' % wide if wide else ""
     for s, col in zip(SPEEDS, cols):
-        imgs = "".join('<img loading="lazy" src="%s" alt="%s">' % (n, e(a)) for n, a in col)
+        imgs = "".join(pic(n, a) for n, a in col)
         out += '<div class="col" style="--s:%d">%s</div>' % (s, imgs)
     return out
 
@@ -145,7 +147,7 @@ def to_page(d, file, clip):
                 actions=[link(b) for b in d["buttons"]], statement=em(d["statement"]),
                 groups=[dict(head=em(g["heading"]) if g.get("heading") else "", intro=g.get("intro", ""), marquee=g.get("ribbon") or [],
                              note=g.get("note", ""), cards=[card(c) for c in g["cards"]]) for g in d["sections"]],
-                float=(img(d["photo"]["image"]), d["photo"]["alt"]), gallery=[(img(g["image"]), g["alt"]) for g in d["gallery"]])
+                float=(img(d["photo"]["image"]), d["photo"]["alt"]), gallery=[(img(g["image"]), g["alt"], g.get("wide", False)) for g in d["gallery"]])
 
 
 def what_we_do(d):

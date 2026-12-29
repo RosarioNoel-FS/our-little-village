@@ -206,8 +206,18 @@
   },
   "gallery": [
     {
-      "image": "/assets/work/hd-palette.jpg",
-      "alt": "Paint palette and dot painting on a blue table"
+      "image": "/assets/work/class-art-show.jpg",
+      "alt": "Student self-portraits on easels at the OLV art show",
+      "wide": true
+    },
+    {
+      "image": "/assets/work/class-easels.jpg",
+      "alt": "Two student portraits on easels in front of a wall of student prints",
+      "wide": true
+    },
+    {
+      "image": "/assets/work/class-painting.jpg",
+      "alt": "Children painting with watercolors and sponge brushes in art class"
     },
     {
       "image": "/assets/work/hd-red-paint.jpg",

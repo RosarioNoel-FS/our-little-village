@@ -710,6 +710,7 @@ content:
         fields:
           - { name: image, label: Photo, type: image, required: true }
           - { name: alt, label: Describe the photo, type: string, required: true }
+          - { name: wide, label: Show as a wide photo, type: boolean, default: false }
 
   - name: special-events
     label: "Special Events page"
