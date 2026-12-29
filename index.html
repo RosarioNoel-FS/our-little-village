@@ -66,7 +66,7 @@ header .btn:hover, .past header .btn:hover { background:var(--cyan); border-colo
 .menu div { border:1px solid rgba(255,255,255,.16); position:absolute; right:0; top:calc(100% + 10px); min-width:220px; padding:12px; border-radius:20px; background:var(--panel); color:var(--fg); box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
 .menu div a { display:block; padding:.6em .8em; }
 
-/* opening: a walk from the hallway into her room, then the video fades to the same photo */
+/* opening: curtains part on her room, then the video fades to the same photo */
 .hero { position:relative; height:100svh; min-height:580px; padding-block:0; display:grid; align-items:end; background:var(--black); color:#fff; overflow:hidden; }
 .window { position:absolute; inset:0; }
 .window img { object-position:45% 38%; }
@@ -82,11 +82,11 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .opening .copy > * { opacity:0; transform:translateY(26px); }
 .copy > * { transition:opacity .9s ease, transform .9s var(--ease); }
 .copy > :nth-child(2) { transition-delay:.12s; } .copy > :nth-child(3) { transition-delay:.24s; }
-.walk { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; background:#000; transition:opacity .9s ease; }
-.film .walk { display:block; }
+.reel { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; background:#000; transition:opacity .9s ease; }
+.film .reel { display:block; }
 .film .window::after { transition:opacity .9s ease; }
 .film.opening .window::after { opacity:0; }
-.film:not(.opening) .walk { opacity:0; }
+.film:not(.opening) .reel { opacity:0; }
 
 /* what we do */
 .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(34px,4.4vw,64px) clamp(16px,2.6vw,38px); margin-top:clamp(34px,4.4vw,60px); padding:clamp(22px,3.6vw,56px); background:var(--panel); border-radius:clamp(26px,3vw,44px); list-style:none; }
@@ -197,7 +197,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 
 <section id="top" class="hero">
   <div class="window"><picture><source media="(min-width:861px)" srcset="assets/slides/space-wide.jpg"><img src="assets/slides/space.jpg" alt="The play space at Our Little Village, with blue sky walls, green turf, bright floor tiles, a trampoline and a pretend bakery"></picture>
-    <video class="walk" muted playsinline preload="none" aria-hidden="true"></video></div>
+    <video class="reel" muted playsinline preload="none" aria-hidden="true"></video></div>
   <div class="copy" id="content" tabindex="-1">
     <h1>Events &amp; decor for <em>your village</em></h1>
     <p class="lede">Parties, classes and custom balloon decor, all under one roof in Staten Island.</p>
@@ -277,19 +277,19 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = $('.hero');
 
-// Opening: the walk-in film plays on every load, about 3 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
+// Opening: the curtain film plays on every load, about 3 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
 // shortcut: wide screens only, add the tall cut for phones once it is made
 if (!calm && (!location.hash || location.hash === '#top') && matchMedia('(min-width:861px)').matches) {
-  const walk = $('.walk'), words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film'); walk.pause(); };
+  const film = $('.reel'), words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film'); film.pause(); };
   root.classList.add('opening', 'film');
   const slow = setTimeout(skip, 4000);   // still not playing: straight to the site
-  walk.addEventListener('playing', () => clearTimeout(slow));
-  walk.addEventListener('timeupdate', () => walk.duration - walk.currentTime < 1.3 && words());
-  walk.addEventListener('ended', skip);
-  walk.poster = 'assets/opening/walkin.jpg'; walk.src = 'assets/opening/walkin.mp4';
-  walk.defaultPlaybackRate = walk.playbackRate = 1.75;   // the 5.2s clip plays in about 3s
-  walk.play().catch(skip);
+  film.addEventListener('playing', () => clearTimeout(slow));
+  film.addEventListener('timeupdate', () => film.duration - film.currentTime < 1.3 && words());
+  film.addEventListener('ended', skip);
+  film.poster = 'assets/opening/curtain.jpg'; film.src = 'assets/opening/curtain.mp4';
+  film.defaultPlaybackRate = film.playbackRate = 1.75;   // the 4.7s clip plays in about 3s
+  film.play().catch(skip);
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
 }
 new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(hero);
