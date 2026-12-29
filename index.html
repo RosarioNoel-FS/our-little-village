@@ -270,9 +270,9 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = $('.hero');
 
-// Opening: once per visit (?intro replays it), about 3 seconds. Any tap, key or scroll goes straight to the site.
-let seen = false; try { seen = sessionStorage.getItem('olv-opening'); sessionStorage.setItem('olv-opening', '1'); } catch (e) {}
-if (!calm && !location.hash && (!seen || location.search === '?intro')) {
+// Opening: plays on every load, about 3 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
+if (!calm && (!location.hash || location.hash === '#top')) {
   root.classList.add('opening', 'film');
   const words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film'); };
   setTimeout(words, 2300); setTimeout(skip, 3500);
