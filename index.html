@@ -66,7 +66,7 @@ header .btn:hover, .past header .btn:hover { background:var(--cyan); border-colo
 .menu div { border:1px solid rgba(255,255,255,.16); position:absolute; right:0; top:calc(100% + 10px); min-width:220px; padding:12px; border-radius:20px; background:var(--panel); color:var(--fg); box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
 .menu div a { display:block; padding:.6em .8em; }
 
-/* opening: an arch-shaped window on the room, widening until it is the whole screen */
+/* opening: her room in the dark, the black lights sweep across it, then the house lights come up */
 .hero { position:relative; height:100svh; min-height:580px; padding-block:0; display:grid; align-items:end; background:var(--black); color:#fff; overflow:hidden; }
 .window { position:absolute; inset:0; }
 .window img { object-position:45% 38%; }
@@ -83,15 +83,23 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .opening .copy > * { opacity:0; transform:translateY(26px); }
 .copy > * { transition:opacity .9s ease, transform .9s var(--ease); }
 .copy > :nth-child(2) { transition-delay:.12s; } .copy > :nth-child(3) { transition-delay:.24s; }
-.film .window { --w:min(34vw,210px); animation:open 3s cubic-bezier(.75,0,.2,1) both; }
-.film .window img { animation:settle 3s cubic-bezier(.75,0,.2,1) both; }
-.film .window::after { animation:shade 3s ease both; }
-.film .welcome { display:block; position:absolute; inset:auto 0 15%; text-align:center; font:400 clamp(2.6rem,7vw,4.6rem)/1 var(--script); color:var(--cyan); animation:hello 1.7s ease both; }
-@keyframes open { 0% { clip-path:inset(30% calc(50% - var(--w)) 30% calc(50% - var(--w)) round 210px 210px 0 0); opacity:0; } 14%,34% { clip-path:inset(17% calc(50% - var(--w)) 27% calc(50% - var(--w)) round 210px 210px 0 0); opacity:1; } 100% { clip-path:inset(0 0 0 0 round 0 0 0 0); } }
-@keyframes settle { 0% { transform:scale(1.15); } }
-@media (min-width:861px) { @keyframes settle { 0%,34% { object-position:50% 45%; transform:translate(4%,6%) scale(1.3); } } }
-@keyframes shade { 0%,55% { opacity:0; } }
-@keyframes hello { 0% { opacity:0; transform:translateY(14px); } 30%,65% { opacity:1; transform:none; } 100% { opacity:0; } }
+.lights { display:none; position:absolute; inset:0; background:#000; }
+.film .lights { display:block; }
+.lit { position:absolute; inset:0; }
+.film .window { animation:settle 5s ease-out both; }
+.film .window::after { animation:shade 5s ease both; }
+.film .dark { animation:wake 1.1s ease-out both; }
+.film .glow { -webkit-mask:linear-gradient(100deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat; mask:linear-gradient(100deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat; animation:sweep 1.3s 1.2s cubic-bezier(.5,0,.3,1) both; }
+/* black screen until both pictures are ready */
+.hold .hero * { animation-play-state:paused !important; }
+.film .lights { animation:lights 1.3s 3s ease-in-out both; }
+.film .welcome { display:block; position:absolute; inset:auto 0 15%; text-align:center; font:400 clamp(2.6rem,7vw,4.6rem)/1 var(--script); color:#fff; text-shadow:0 0 18px var(--violet), 0 0 50px var(--cyan); animation:hello 2.9s ease both; }
+@keyframes wake { 0% { opacity:0; } 30% { opacity:.55; } 38% { opacity:.2; } 100% { opacity:1; } }
+@keyframes sweep { 0% { -webkit-mask-position:100% 0; mask-position:100% 0; } 100% { -webkit-mask-position:0 0; mask-position:0 0; } }
+@keyframes settle { 0% { transform:scale(1.07); } }
+@keyframes lights { 100% { opacity:0; } }
+@keyframes shade { 0%,60% { opacity:0; } }
+@keyframes hello { 0%,12% { opacity:0; } 35%,75% { opacity:1; } 100% { opacity:0; } }
 
 /* what we do */
 .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(34px,4.4vw,64px) clamp(16px,2.6vw,38px); margin-top:clamp(34px,4.4vw,60px); padding:clamp(22px,3.6vw,56px); background:var(--panel); border-radius:clamp(26px,3vw,44px); list-style:none; }
@@ -201,7 +209,8 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 </header>
 
 <section id="top" class="hero">
-  <div class="window"><picture><source media="(min-width:861px)" srcset="assets/slides/space-wide.jpg"><img src="assets/slides/space.jpg" alt="The play space at Our Little Village, with blue sky walls, green turf, bright floor tiles, a trampoline and a pretend bakery"></picture></div>
+  <div class="window"><picture><source media="(min-width:861px)" srcset="assets/slides/space-wide.jpg"><img src="assets/slides/space.jpg" alt="The play space at Our Little Village, with blue sky walls, green turf, bright floor tiles, a trampoline and a pretend bakery"></picture>
+    <div class="lights" aria-hidden="true"><picture class="lit dark"><source media="(min-width:861px)" srcset="assets/slides/dark-wide.jpg"><img loading="lazy" src="assets/slides/dark.jpg" alt=""></picture><picture class="lit glow"><source media="(min-width:861px)" srcset="assets/slides/glow-wide.jpg"><img loading="lazy" src="assets/slides/glow.jpg" alt=""></picture></div></div>
   <p class="welcome" aria-hidden="true">Our Little Village</p>
   <div class="copy" id="content" tabindex="-1">
     <h1>Events &amp; decor for <em>your village</em></h1>
@@ -282,12 +291,15 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = $('.hero');
 
-// Opening: plays on every load, about 3 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
+// Opening: plays on every load, about 5 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
 if (!calm && (!location.hash || location.hash === '#top')) {
   root.classList.add('opening', 'film');
-  const words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film'); };
-  setTimeout(words, 2300); setTimeout(skip, 3500);
+  const words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film', 'hold'); };
+  root.classList.add('hold');
+  Promise.race([Promise.all($$('.window img').map(i => i.decode())), new Promise((_, no) => setTimeout(no, 3500))])
+    .then(() => { root.classList.remove('hold'); setTimeout(words, 3500); setTimeout(skip, 5000); })
+    .catch(skip); // slow or missing picture: straight to the site
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
 }
 new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(hero);
