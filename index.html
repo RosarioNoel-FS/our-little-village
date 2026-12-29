@@ -147,11 +147,14 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .score > span { display:grid; line-height:1.4; }
 .stars { color:var(--cyan); letter-spacing:.16em; font-size:1.2rem; }
 .quotes { display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(12px,1.6vw,22px); margin-top:clamp(32px,4.4vw,60px); }
-.quotes figure { grid-column:span 2; display:flex; flex-direction:column; gap:1.4rem; padding:clamp(24px,2.6vw,38px); background:#101016; border-radius:26px; }
-.quotes figure:nth-child(-n+2) { grid-column:span 3; background:var(--panel); }
-.quotes blockquote { font:300 clamp(1.2rem,1.5vw,1.4rem)/1.42 var(--serif); }
+.quotes figure { grid-column:span 2; display:flex; flex-direction:column; gap:1.4rem; padding:clamp(24px,2.6vw,38px); border-radius:26px; color:var(--black); background:linear-gradient(120deg,var(--from),var(--to)); }
+.quotes figure:nth-child(-n+2) { grid-column:span 3; }
+/* softened steps of the logo sweep, so the cards run blue to pink */
+.quotes figure:nth-child(1) { --from:#6fdcf9; --to:#7fb4ff; } .quotes figure:nth-child(2) { --from:#8aaeff; --to:#a99bff; } .quotes figure:nth-child(3) { --from:#a99bff; --to:#c79bff; }
+.quotes figure:nth-child(4) { --from:#c79bff; --to:#e795f8; } .quotes figure:nth-child(5) { --from:#e795f8; --to:#f8a3dc; }
+.quotes blockquote { font:400 clamp(1.2rem,1.5vw,1.4rem)/1.42 var(--serif); }
 .quotes figure:nth-child(-n+2) blockquote { font-size:clamp(1.35rem,2vw,1.85rem); line-height:1.32; }
-.quotes figcaption { margin-top:auto; color:var(--soft); }
+.quotes figcaption { margin-top:auto; font-weight:500; }
 
 .finale { min-height:min(88svh,800px); display:grid; place-content:center; justify-items:center; text-align:center; background:var(--black); color:#fff; overflow:hidden; }
 .finale h2 { font-size:clamp(3.2rem,9vw,8rem); }
@@ -176,7 +179,10 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   .cards h3 { font-size:1.45rem; }
   .cards .btn { width:100%; padding-inline:.5em; text-align:center; }
   .photo::after { right:10px; bottom:10px; width:42px; height:42px; font-size:1.25rem; }
-  .quotes figure, .quotes figure:nth-child(-n+2) { grid-column:1/-1; }
+  .quotes { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--side); margin-inline:calc(var(--side)*-1); padding-inline:var(--side); scrollbar-width:none; }
+  .quotes::-webkit-scrollbar { display:none; }
+  .quotes figure { flex:0 0 min(82%,400px); scroll-snap-align:start; }
+  .js .quotes .rise { opacity:1; transform:none; }   /* the next card has to show at the edge, so people know to swipe */
   .arrows { display:none; }
   .wheel .panel { grid-template-columns:1fr; grid-template-rows:42% 1fr; margin-inline:-10px; }
   .wheel .why { width:min(100%,40svh); }
@@ -260,7 +266,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 <section id="reviews" aria-labelledby="love-t">
   <div class="top"><h2 class="rise" id="love-t">Loved by <em>our village</em></h2>
     <p class="score rise"><b>5.0</b><span><span class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Our+Little+Village+1732+Victory+Blvd+Staten+Island+NY+10314" target="_blank" rel="noopener">31 reviews on Google</a></span></p></div>
-  <div class="quotes">
+  <div class="quotes" tabindex="0" role="group" aria-label="Reviews, scrolls sideways on phones">
     <figure class="rise" style="--i:0"><blockquote>&ldquo;Our Little Village is truly the BEST place for birthday parties! … If you are looking for a stress-free experience and want everyone - kids and adults - to leave happy, have your child's birthday party at Our Little Village.&rdquo;</blockquote><figcaption>Julie, Google review</figcaption></figure>
     <figure class="rise" style="--i:1"><blockquote>&ldquo;They made everyone feel completely at home and went above and beyond in every possible way. … Jeanine and Angie didn’t miss a beat and handled everything so seamlessly, allowing us to actually enjoy the party stress-free.&rdquo;</blockquote><figcaption>Danielle, Google review</figcaption></figure>
     <figure class="rise" style="--i:2"><blockquote>&ldquo;What an absolute dream. They handled everything with grace and hospitality. All of our friends and family were so impressed. … A one stop shop !!! Amazing, amazing, amazing.&rdquo;</blockquote><figcaption>Anjelica, Google review</figcaption></figure>
