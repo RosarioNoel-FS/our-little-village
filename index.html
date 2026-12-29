@@ -66,7 +66,7 @@ header .btn:hover, .past header .btn:hover { background:var(--cyan); border-colo
 .menu div { border:1px solid rgba(255,255,255,.16); position:absolute; right:0; top:calc(100% + 10px); min-width:220px; padding:12px; border-radius:20px; background:var(--panel); color:var(--fg); box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
 .menu div a { display:block; padding:.6em .8em; }
 
-/* opening: a wall of balloons parts on her room, then the video fades to the same photo */
+/* opening: a walk from the hallway into her room, then the video fades to the same photo */
 .hero { position:relative; height:100svh; min-height:580px; padding-block:0; display:grid; align-items:end; background:var(--black); color:#fff; overflow:hidden; }
 .window { position:absolute; inset:0; }
 .window img { object-position:45% 38%; }
@@ -277,7 +277,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = $('.hero');
 
-// Opening: the balloon film plays on every load, about 2.5 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
+// Opening: the walk-in film plays on every load, about 3 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
 // shortcut: wide screens only, add the tall cut for phones once it is made
 if (!calm && (!location.hash || location.hash === '#top') && matchMedia('(min-width:861px)').matches) {
@@ -287,8 +287,8 @@ if (!calm && (!location.hash || location.hash === '#top') && matchMedia('(min-wi
   walk.addEventListener('playing', () => clearTimeout(slow));
   walk.addEventListener('timeupdate', () => walk.duration - walk.currentTime < 1.3 && words());
   walk.addEventListener('ended', skip);
-  walk.poster = 'assets/opening/balloons.jpg'; walk.src = 'assets/opening/balloons.mp4';
-  walk.defaultPlaybackRate = walk.playbackRate = 1.9;   // the 4.8s clip plays in about 2.5s
+  walk.poster = 'assets/opening/walkin.jpg'; walk.src = 'assets/opening/walkin.mp4';
+  walk.defaultPlaybackRate = walk.playbackRate = 1.75;   // the 5.2s clip plays in about 3s
   walk.play().catch(skip);
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
 }
