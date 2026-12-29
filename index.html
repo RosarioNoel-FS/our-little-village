@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/slides/playroom.jpg">
+<link rel="preload" as="image" href="assets/slides/space.jpg">
 <link rel="stylesheet" href="assets/access.css">
 <style>
 :root { --cream:#fbf6f0; --lilac:#e9dfee; --plum:#2a1037; --ink:#33203f; --soft:#66546f; --gold:#dcb562; --teal:#0b7774;
@@ -67,8 +67,8 @@ header .btn:hover, .past header .btn:hover { background:var(--gold); border-colo
 /* opening: an arch-shaped window on the room, widening until it is the whole screen */
 .hero { position:relative; height:100svh; min-height:580px; padding-block:0; display:grid; align-items:end; background:var(--plum); color:#fff; overflow:hidden; }
 .window { position:absolute; inset:0; }
-.window img { object-position:50% 45%; }
-.window::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(42,16,55,.55) 0,rgba(42,16,55,.12) 26%,rgba(42,16,55,.3) 48%,rgba(42,16,55,.93) 100%); }
+.window img { object-position:45% 38%; }
+.window::after { content:""; position:absolute; inset:0; background:linear-gradient(75deg,rgba(42,16,55,.6) 0,rgba(42,16,55,0) 58%),linear-gradient(180deg,rgba(42,16,55,.55) 0,rgba(42,16,55,.12) 26%,rgba(42,16,55,.3) 48%,rgba(42,16,55,.93) 100%); }
 .hero .copy { position:relative; padding-bottom:clamp(48px,8vh,92px); }
 h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .hero em, .finale em { color:var(--gold); white-space:nowrap; }
@@ -198,7 +198,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 </header>
 
 <section id="top" class="hero">
-  <div class="window"><img src="assets/slides/playroom.jpg" alt="The playroom at Our Little Village, with a painted sky mural, playhouse and green turf"></div>
+  <div class="window"><img src="assets/slides/space.jpg" alt="The play space at Our Little Village, with blue sky walls, green turf, bright floor tiles, a trampoline and a pretend bakery"></div>
   <p class="welcome" aria-hidden="true">Our Little Village</p>
   <div class="copy" id="content" tabindex="-1">
     <h1>Events &amp; decor for <em>your village</em></h1>
