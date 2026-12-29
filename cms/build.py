@@ -155,10 +155,11 @@ def what_we_do(d):
     out = '  <h2 class="rise">%s</h2>\n  <p class="lede rise" style="--i:1">%s</p>\n  <ul class="cards">\n' % (em(d["heading"]), e(d["intro"]))
     for n, (file, clip) in enumerate(ORDER):
         c = d["panels"][clip]
+        first, _, rest = e(c["button"]).partition(" ")   # phones show only the first word; screen readers get it all
         out += ('    <li class="rise" style="--i:%d"><div class="photo"><img loading="lazy" src="%s" alt="%s"><img class="second" loading="lazy" src="%s" alt="%s"></div>'
-                '<h3>%s</h3><p>%s</p><a href="%s">%s</a></li>\n') % (
+                '<h3>%s</h3><p>%s</p><a class="btn" href="%s">%s</a></li>\n') % (
             n % 3, img(c["photo_1"]["image"]), e(c["photo_1"]["alt"]), img(c["photo_2"]["image"]), e(c["photo_2"]["alt"]),
-            em(c["heading"]), e(c["text"]), file, e(c["button"]))
+            em(c["heading"]), e(c["text"]), file, first + (f"<span> {rest}</span>" if rest else ""))
     return out + "  </ul>\n"
 
 

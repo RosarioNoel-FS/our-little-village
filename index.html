@@ -94,9 +94,11 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .photo .second { opacity:0; }
 .cards h3 { font-size:clamp(1.6rem,2.3vw,2.1rem); margin-top:1.2rem; }
 .cards p { margin:.5rem 0 .9rem; color:var(--soft); }
-.cards a { margin-top:auto; font-weight:500; text-underline-offset:.35em; text-decoration-color:var(--cyan); text-decoration-thickness:2px; }
-.cards a::after { content:""; position:absolute; inset:0; }
-@media (hover:hover) { .cards li:hover img { transform:scale(1.05); } .cards li:hover .second { opacity:1; } .cards li:hover a { color:var(--violet); } }
+.cards .btn { margin-top:auto; }
+.photo::after { content:"\2192" / ""; position:absolute; right:14px; bottom:14px; display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#fff; color:var(--black); font:500 1.5rem/1 var(--sans); box-shadow:0 4px 18px rgba(0,0,0,.35); transition:background .3s, transform .3s; }
+.cards li:active .photo { transform:scale(.98); }
+.cards .btn::after { content:""; position:absolute; inset:0; }
+@media (hover:hover) { .cards li:hover img { transform:scale(1.05); } .cards li:hover .second { opacity:1; } .cards li:hover .btn, .cards li:hover .photo::after { background:var(--cyan); border-color:var(--cyan); color:var(--black); } .cards li:hover .photo::after { transform:translateX(4px); } }
 
 /* the wheel: script adds .wheel; the section is tall, the panel pins, and scrolling fills the ring. Without it the plain list stays. */
 #why { padding-top:0; }
@@ -172,6 +174,8 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   .cards { grid-template-columns:repeat(2,minmax(0,1fr)); margin-inline:-10px; padding:22px 14px 30px; gap:34px 14px; }
   .cards p { font-size:1rem; line-height:1.45; }
   .cards h3 { font-size:1.45rem; }
+  .cards .btn { width:100%; padding-inline:.5em; text-align:center; }
+  .photo::after { right:10px; bottom:10px; width:42px; height:42px; font-size:1.25rem; }
   .quotes figure, .quotes figure:nth-child(-n+2) { grid-column:1/-1; }
   .arrows { display:none; }
   .wheel .panel { grid-template-columns:1fr; grid-template-rows:42% 1fr; margin-inline:-10px; }
@@ -179,6 +183,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   .wheel .why div { padding:11%; gap:.35em; }
   .wheel .why div::before { font-size:2.4rem; }
 }
+@media (max-width:560px) { .cards .btn span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; } }   /* two narrow columns: the button just says "Explore" */
 @media (max-width:480px) { header .btn { display:none; } .logo { font-size:1.2rem; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } .js .rise { opacity:1; transform:none; } }
 </style>
@@ -209,12 +214,12 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   <h2 class="rise">What <em>we do</em></h2>
   <p class="lede rise" style="--i:1">From kids&#x27; parties to every other kind of celebration, here&#x27;s how we can help.</p>
   <ul class="cards">
-    <li class="rise" style="--i:0"><div class="photo"><img loading="lazy" src="assets/work/hd-berry-arch.jpg" alt="Strawberry first birthday backdrop under a pink balloon garland"><img class="second" loading="lazy" src="assets/work/hd-berry-table.jpg" alt="Strawberry birthday centerpiece on a pink table"></div><h3>Birthday <em>Parties</em></h3><p>Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.</p><a href="parties.html">Explore parties</a></li>
-    <li class="rise" style="--i:1"><div class="photo"><img loading="lazy" src="assets/work/hd-tea-table.jpg" alt="Tea party table with a teacup centerpiece and cupcakes"><img class="second" loading="lazy" src="assets/work/hd-pearl-arch.jpg" alt="Black arch with pearls, pink roses and a satin bow"></div><h3>Private Events &amp; <em>Playdates</em></h3><p>Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.</p><a href="private-events.html">Explore private events</a></li>
-    <li class="rise" style="--i:2"><div class="photo"><img loading="lazy" src="assets/work/hd-shapes.jpg" alt="Colorful craft sticks and shape cards on a class table"><img class="second" loading="lazy" src="assets/work/hd-playroom.jpg" alt="The playroom with a painted sky, playhouse and green turf"></div><h3>Weekly <em>Classes</em></h3><p>Toddler Tuesday open play and Drop-Off &amp; Play Thursday, plus pop-ups from special guest teachers.</p><a href="toddler-classes.html">Explore weekly classes</a></li>
-    <li class="rise" style="--i:0"><div class="photo"><img loading="lazy" src="assets/work/hd-palette.jpg" alt="Paint palette and dot painting on a blue table"><img class="second" loading="lazy" src="assets/work/hd-red-paint.jpg" alt="Hand squeezing red paint onto a palette"></div><h3>Creative <em>Arts</em></h3><p>Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.</p><a href="art-classes.html">Explore creative arts</a></li>
-    <li class="rise" style="--i:1"><div class="photo"><img loading="lazy" src="assets/work/hd-star-stage.jpg" alt="Star stage with a microphone and balloon garland"><img class="second" loading="lazy" src="assets/work/hd-halloween.jpg" alt="White and gold pumpkin over a potion display"></div><h3>Special <em>Events</em></h3><p>Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.</p><a href="special-events.html">Explore special events</a></li>
-    <li class="rise" style="--i:2"><div class="photo"><img loading="lazy" src="assets/work/hd-columns.jpg" alt="Balloon columns in purple, black and pink"><img class="second" loading="lazy" src="assets/work/hd-wine.jpg" alt="Wine glass display with a burgundy and gold balloon garland"></div><h3>GO <em>OLV</em></h3><p>We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.</p><a href="balloons-backdrops.html">Explore GO OLV</a></li>
+    <li class="rise" style="--i:0"><div class="photo"><img loading="lazy" src="assets/work/hd-berry-arch.jpg" alt="Strawberry first birthday backdrop under a pink balloon garland"><img class="second" loading="lazy" src="assets/work/hd-berry-table.jpg" alt="Strawberry birthday centerpiece on a pink table"></div><h3>Birthday <em>Parties</em></h3><p>Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.</p><a class="btn" href="parties.html">Explore<span> parties</span></a></li>
+    <li class="rise" style="--i:1"><div class="photo"><img loading="lazy" src="assets/work/hd-tea-table.jpg" alt="Tea party table with a teacup centerpiece and cupcakes"><img class="second" loading="lazy" src="assets/work/hd-pearl-arch.jpg" alt="Black arch with pearls, pink roses and a satin bow"></div><h3>Private Events &amp; <em>Playdates</em></h3><p>Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.</p><a class="btn" href="private-events.html">Explore<span> private events</span></a></li>
+    <li class="rise" style="--i:2"><div class="photo"><img loading="lazy" src="assets/work/hd-shapes.jpg" alt="Colorful craft sticks and shape cards on a class table"><img class="second" loading="lazy" src="assets/work/hd-playroom.jpg" alt="The playroom with a painted sky, playhouse and green turf"></div><h3>Weekly <em>Classes</em></h3><p>Toddler Tuesday open play and Drop-Off &amp; Play Thursday, plus pop-ups from special guest teachers.</p><a class="btn" href="toddler-classes.html">Explore<span> weekly classes</span></a></li>
+    <li class="rise" style="--i:0"><div class="photo"><img loading="lazy" src="assets/work/hd-palette.jpg" alt="Paint palette and dot painting on a blue table"><img class="second" loading="lazy" src="assets/work/hd-red-paint.jpg" alt="Hand squeezing red paint onto a palette"></div><h3>Creative <em>Arts</em></h3><p>Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.</p><a class="btn" href="art-classes.html">Explore<span> creative arts</span></a></li>
+    <li class="rise" style="--i:1"><div class="photo"><img loading="lazy" src="assets/work/hd-star-stage.jpg" alt="Star stage with a microphone and balloon garland"><img class="second" loading="lazy" src="assets/work/hd-halloween.jpg" alt="White and gold pumpkin over a potion display"></div><h3>Special <em>Events</em></h3><p>Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.</p><a class="btn" href="special-events.html">Explore<span> special events</span></a></li>
+    <li class="rise" style="--i:2"><div class="photo"><img loading="lazy" src="assets/work/hd-columns.jpg" alt="Balloon columns in purple, black and pink"><img class="second" loading="lazy" src="assets/work/hd-wine.jpg" alt="Wine glass display with a burgundy and gold balloon garland"></div><h3>GO <em>OLV</em></h3><p>We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.</p><a class="btn" href="balloons-backdrops.html">Explore<span> GO OLV</span></a></li>
   </ul>
   <!-- /cms:what-we-do -->
 </section>
