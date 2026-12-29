@@ -70,7 +70,7 @@ header .btn:hover, .past header .btn:hover { background:var(--cyan); border-colo
 .hero { position:relative; height:100svh; min-height:580px; padding-block:0; display:grid; align-items:end; background:var(--black); color:#fff; overflow:hidden; }
 .window { position:absolute; inset:0; }
 .window img { object-position:45% 38%; }
-@media (min-width:861px) { .window img { object-position:50% 45%; } }
+@media (min-width:861px) { .window img, .reel { object-position:50% 45%; } }
 .window::after { content:""; position:absolute; inset:0; background:linear-gradient(75deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.12) 26%,rgba(0,0,0,.3) 48%,rgba(0,0,0,.93) 100%); }
 .hero .copy { position:relative; padding-bottom:clamp(48px,8vh,92px); }
 h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
@@ -82,7 +82,7 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .opening .copy > * { opacity:0; transform:translateY(26px); }
 .copy > * { transition:opacity .9s ease, transform .9s var(--ease); }
 .copy > :nth-child(2) { transition-delay:.12s; } .copy > :nth-child(3) { transition-delay:.24s; }
-.reel { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; background:#000; transition:opacity .9s ease; }
+.reel { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 38%; background:#000; transition:opacity .9s ease; }
 .film .reel { display:block; }
 .film:not(.opening) .reel { opacity:0; }
 
@@ -277,15 +277,15 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = docu
 
 // Opening: the curtain film plays on every load, about 3 seconds; a refresh starts back at the top so it is seen. Any tap, key or scroll goes straight to the site.
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
-// shortcut: wide screens only, add the tall cut for phones once it is made
-if (!calm && (!location.hash || location.hash === '#top') && matchMedia('(min-width:861px)').matches) {
+if (!calm && (!location.hash || location.hash === '#top')) {
+  const cut = matchMedia('(min-width:861px)').matches ? 'curtain' : 'curtain-tall';
   const film = $('.reel'), words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film'); film.pause(); };
   root.classList.add('opening', 'film');
   const slow = setTimeout(skip, 4000);   // still not playing: straight to the site
   film.addEventListener('playing', () => clearTimeout(slow));
   film.addEventListener('timeupdate', () => film.duration - film.currentTime < 1 && words());
   film.addEventListener('ended', skip);
-  film.poster = 'assets/opening/curtain.jpg'; film.src = 'assets/opening/curtain.mp4';
+  film.poster = `assets/opening/${cut}.jpg`; film.src = `assets/opening/${cut}.mp4`;
   film.defaultPlaybackRate = film.playbackRate = 1.5;   // the 4.3s clip plays in about 3s
   film.play().catch(skip);
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
