@@ -30,7 +30,7 @@ content:
               - { name: text, label: Text, type: text, required: true }
               - { name: button, label: Button words, type: string, required: true }
               - name: photo_1
-                label: Photo 1
+                label: Main photo
                 type: object
                 fields:
                   - name: image
@@ -43,7 +43,8 @@ content:
                     type: string
                     required: true
               - name: photo_2
-                label: Photo 2
+                label: Second photo
+                description: Shows when someone points at the card on a computer.
                 type: object
                 fields:
                   - name: image
@@ -63,7 +64,7 @@ content:
               - { name: text, label: Text, type: text, required: true }
               - { name: button, label: Button words, type: string, required: true }
               - name: photo_1
-                label: Photo 1
+                label: Main photo
                 type: object
                 fields:
                   - name: image
@@ -76,7 +77,8 @@ content:
                     type: string
                     required: true
               - name: photo_2
-                label: Photo 2
+                label: Second photo
+                description: Shows when someone points at the card on a computer.
                 type: object
                 fields:
                   - name: image
@@ -96,7 +98,7 @@ content:
               - { name: text, label: Text, type: text, required: true }
               - { name: button, label: Button words, type: string, required: true }
               - name: photo_1
-                label: Photo 1
+                label: Main photo
                 type: object
                 fields:
                   - name: image
@@ -109,7 +111,8 @@ content:
                     type: string
                     required: true
               - name: photo_2
-                label: Photo 2
+                label: Second photo
+                description: Shows when someone points at the card on a computer.
                 type: object
                 fields:
                   - name: image
@@ -129,7 +132,7 @@ content:
               - { name: text, label: Text, type: text, required: true }
               - { name: button, label: Button words, type: string, required: true }
               - name: photo_1
-                label: Photo 1
+                label: Main photo
                 type: object
                 fields:
                   - name: image
@@ -142,7 +145,8 @@ content:
                     type: string
                     required: true
               - name: photo_2
-                label: Photo 2
+                label: Second photo
+                description: Shows when someone points at the card on a computer.
                 type: object
                 fields:
                   - name: image
@@ -162,7 +166,7 @@ content:
               - { name: text, label: Text, type: text, required: true }
               - { name: button, label: Button words, type: string, required: true }
               - name: photo_1
-                label: Photo 1
+                label: Main photo
                 type: object
                 fields:
                   - name: image
@@ -175,7 +179,8 @@ content:
                     type: string
                     required: true
               - name: photo_2
-                label: Photo 2
+                label: Second photo
+                description: Shows when someone points at the card on a computer.
                 type: object
                 fields:
                   - name: image
@@ -195,7 +200,7 @@ content:
               - { name: text, label: Text, type: text, required: true }
               - { name: button, label: Button words, type: string, required: true }
               - name: photo_1
-                label: Photo 1
+                label: Main photo
                 type: object
                 fields:
                   - name: image
@@ -208,7 +213,8 @@ content:
                     type: string
                     required: true
               - name: photo_2
-                label: Photo 2
+                label: Second photo
+                description: Shows when someone points at the card on a computer.
                 type: object
                 fields:
                   - name: image

@@ -149,16 +149,15 @@ def to_page(d, file, clip):
 
 
 def what_we_do(d):
-    """The homepage "What we do" panels. Order, colors, numbers and links stay fixed; text and photos come from home.json."""
-    out = '  <header class="offer-head"><h2>%s</h2><p>%s</p></header>\n\n' % (em(d["heading"]), e(d["intro"]))
+    """The homepage "What we do" cards. Order and links stay fixed; text and photos come from home.json. Photo 2 shows on hover."""
+    out = '  <h2 class="rise">%s</h2>\n  <p class="lede rise" style="--i:1">%s</p>\n  <ul class="cards">\n' % (em(d["heading"]), e(d["intro"]))
     for n, (file, clip) in enumerate(ORDER):
         c = d["panels"][clip]
-        out += ('  <article class="ch" data-clip="%s">\n    <div class="ch-text"><span class="num">%02d</span><h3>%s</h3><p>%s</p><a class="more" href="%s">%s</a></div>\n'
-                '    <div class="ch-media"><div class="arch"></div>\n      <img class="float a" loading="lazy" src="%s" alt="%s">\n'
-                '      <img class="float b" loading="lazy" src="%s" alt="%s"></div>\n  </article>\n') % (
-            clip, n + 1, em(c["heading"]), e(c["text"]), file, e(c["button"]),
-            img(c["photo_1"]["image"]), e(c["photo_1"]["alt"]), img(c["photo_2"]["image"]), e(c["photo_2"]["alt"]))
-    return out + "\n"
+        out += ('    <li class="rise" style="--i:%d"><div class="arch"><img loading="lazy" src="%s" alt="%s"><img class="second" loading="lazy" src="%s" alt="%s"></div>'
+                '<h3>%s</h3><p>%s</p><a href="%s">%s</a></li>\n') % (
+            n % 3, img(c["photo_1"]["image"]), e(c["photo_1"]["alt"]), img(c["photo_2"]["image"]), e(c["photo_2"]["alt"]),
+            em(c["heading"]), e(c["text"]), file, e(c["button"]))
+    return out + "  </ul>\n"
 
 
 def page(p, nxt):

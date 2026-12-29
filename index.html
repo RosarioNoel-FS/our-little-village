@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ourlittlevillage.com/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0e0b22">
+<meta name="theme-color" content="#2a1037">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Little Village">
 <meta property="og:title" content="Our Little Village | Events, Balloons &amp; Classes in Staten Island">
@@ -21,818 +21,275 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Gloock&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/slides/playroom.jpg">
-<style>
-:root{
-  --ink:#0e0b22; --ink-2:#1b1540; --paper:#faf8ff; --text:#1a1633; --muted:#5d5878;
-  --teal:#46e8e2; --blue:#78b2ff; --violet:#c68cff; --line:#e4dff2;
-  --display:"Gloock",Georgia,serif;
-  --body:"DM Sans",system-ui,sans-serif;
-  --grad:linear-gradient(90deg,var(--teal),var(--blue) 50%,var(--violet));
-  --grad-deep:linear-gradient(90deg,#10a7a2,#3f78e0 50%,#8b46e8);
-  --ease:cubic-bezier(.22,.8,.24,1);
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
-body.playing{overflow:hidden}
-a{color:inherit}
-
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 90% at 50% 45%,#2a1d6b 0%,var(--ink) 72%);color:#fff}
-.media{position:absolute;inset:0;overflow:hidden}
-.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.media .slide{opacity:0;object-position:50% var(--pos,50%);transform:scale(1.02);transition:opacity 1.5s ease}
-.media .slide.on{opacity:1}
-.stage-site .slide.on,.stage-site .slide.out{animation:drift 9s ease-out forwards}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-#film{transition:opacity 1.2s ease}
-.stage-site #film{opacity:0}
-.scrim{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;background:linear-gradient(180deg,rgba(14,11,34,.45) 0%,rgba(14,11,34,.28) 34%,rgba(14,11,34,.92) 100%);pointer-events:none}
-
-.name{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 16px;font:400 clamp(46px,12.5vw,112px)/1.02 var(--display);pointer-events:none;transition:opacity .32s ease,filter .32s ease}
-.name>*{grid-area:1/1}
-.name::before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(130vw,1200px);aspect-ratio:1.9;background:radial-gradient(closest-side,rgba(14,11,34,.78),rgba(14,11,34,.4) 60%,rgba(14,11,34,0));opacity:0;transition:opacity .5s ease}
-@media (max-width:899px){.name{font-size:clamp(52px,15vw,124px)}.name::before{aspect-ratio:1.05}}
-.stage-name .name::before{opacity:1}
-.name .set{filter:drop-shadow(0 6px 24px rgba(14,11,34,.85))}
-.name b{font-weight:inherit;display:inline-block;white-space:nowrap;margin:0 .13em}
-.name .w span{display:inline-block;opacity:0;transform:scale(2.4);background:linear-gradient(90deg,#5ff3ec,#9cc4ff 50%,#dcb2ff);background-size:1600% 100%;background-position:calc(var(--i) * 6.667%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em}
-.stage-name .name .w span{animation:slam .5s cubic-bezier(.2,1.35,.4,1) both;animation-delay:calc(var(--i) * 22ms)}
-@keyframes slam{0%{opacity:0;transform:scale(2.4)}45%{opacity:1}100%{opacity:1;transform:none}}
-.name .badge{display:block;width:clamp(76px,15vw,128px);height:clamp(76px,15vw,128px);margin:0 auto 12px;border-radius:50%;opacity:0;transform:scale(0) rotate(-220deg)}
-img.badge{box-shadow:0 0 0 2px rgba(255,255,255,.18),0 0 40px rgba(198,140,255,.55)}
-.stage-name .name img.badge{animation:badge .85s cubic-bezier(.3,1.55,.5,1) .16s both}
-@keyframes badge{to{opacity:1;transform:none}}
-.name .gleam{color:#fff;-webkit-mask-image:linear-gradient(105deg,transparent 40%,#000 50%,transparent 60%);mask-image:linear-gradient(105deg,transparent 40%,#000 50%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;opacity:0}
-.name .gleam .badge{visibility:hidden}
-.stage-name .name .gleam{animation:gleam 1s ease-in-out .78s both}
-@keyframes gleam{0%{opacity:.95;-webkit-mask-position:100% 0;mask-position:100% 0}100%{opacity:.95;-webkit-mask-position:0 0;mask-position:0 0}}
-.stage-name .name .fx i{animation:burst 1.3s cubic-bezier(.12,.75,.3,1) both;animation-delay:calc(.3s + var(--w) * 4)}
-
-/* The category words fly back in and collide into her name. */
-.gather{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.gather span{position:absolute;left:50%;top:50%;font:400 clamp(22px,3.6vw,44px)/1 var(--display);text-transform:uppercase;white-space:nowrap;color:var(--c);text-shadow:0 2px 18px rgba(14,11,34,.9);opacity:0;transform:translate(-50%,-50%) translate(calc(var(--x) * var(--sx,1)),var(--y))}
-@media (max-width:899px){.gather span{--sx:.62}}
-.stage-gather .gather span{animation:gather .6s cubic-bezier(.6,0,.9,.4) both;animation-delay:var(--w)}
-@keyframes gather{0%{opacity:0;transform:translate(-50%,-50%) translate(calc(var(--x) * var(--sx,1)),var(--y)) scale(1.15)}25%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.15)}}
-.gather .flash{position:absolute;left:50%;top:50%;width:70vmax;height:70vmax;margin:-35vmax;border-radius:50%;background:radial-gradient(closest-side,#fff 0,rgba(255,255,255,.75) 22%,rgba(198,140,255,.3) 55%,rgba(70,232,226,0) 100%);opacity:0;transform:scale(0)}
-.stage-gather .gather .flash{animation:flash .75s ease-out .5s both}
-@keyframes flash{0%{opacity:0;transform:scale(.04)}22%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
-.gather::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 50%,#fff,rgba(240,226,255,.85) 45%,rgba(198,140,255,.35));opacity:0}
-.stage-gather .gather::after{animation:wash .55s ease-out .52s both}
-@keyframes wash{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
-.stage-site .gather{display:none}
-
-/* Word beats over the walkthrough: each category pops in on its own scene. */
-.beats{position:absolute;inset:0;pointer-events:none;transition:opacity .45s ease}
-.beats::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 46% at 50% 50%,rgba(14,11,34,.62),rgba(14,11,34,.28) 55%,rgba(14,11,34,0) 80%);opacity:0;transition:opacity .9s ease}
-.beats.live::before{opacity:1}
-.stage-name .beats,.stage-site .beats{opacity:0}
-.beat{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 16px;--c:#fff}
-.beat .word{position:relative;z-index:1;max-width:11ch;font:400 clamp(50px,13.2vw,128px)/.94 var(--display);text-transform:uppercase;color:var(--c);text-shadow:0 3px 0 rgba(14,11,34,.4),0 10px 44px rgba(14,11,34,.8)}
-.beat .word b{font-weight:inherit;display:inline-block;white-space:nowrap;margin:0 .1em}
-.beat .word span{display:inline-block;opacity:0;transform:translateY(.55em) scale(.35) rotate(var(--r))}
-.beat.on .word span{animation:pop .66s cubic-bezier(.3,1.75,.5,1) both;animation-delay:calc(var(--i)*30ms)}
-.beat.wiggle.on .word span{animation:pop .66s cubic-bezier(.3,1.75,.5,1) both,wig .26s ease-in-out 4 alternate;animation-delay:calc(var(--i)*30ms),calc(.62s + var(--i)*30ms)}
-.beat.gone .word span{animation:lift .5s ease-in both;animation-delay:calc(var(--i)*14ms)}
-@keyframes pop{0%{opacity:0;transform:translateY(.55em) scale(.35) rotate(var(--r))}55%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes wig{from{transform:rotate(-7deg) translateY(-.04em)}to{transform:rotate(7deg) translateY(.04em)}}
-@keyframes lift{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-.55em) scale(.92);filter:blur(10px)}}
-.beat .tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:10px 18px;border-radius:999px;background:rgba(14,11,34,.6);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 clamp(12px,1.5vw,16px)/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(14px)}
-.beat .tag::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-.beat.on .tag{opacity:1;transform:none;transition:opacity .4s ease .3s,transform .7s var(--ease) .3s}
-.beat.gone .tag{opacity:0;transform:translateY(-12px);transition:opacity .28s ease,transform .4s ease}
-.beat.welcome .kick{font:700 clamp(14px,1.9vw,20px)/1 var(--body);letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;color:#fff;text-shadow:0 2px 18px rgba(14,11,34,.9);opacity:0;transform:translateY(10px)}
-.beat.welcome .big{font:400 clamp(72px,21vw,190px)/1 var(--display);padding:0 .06em .08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:scale(1.18);letter-spacing:-.02em}
-.beat.welcome.on .kick{opacity:1;transform:none;letter-spacing:.3em;transition:opacity .5s ease,transform .7s var(--ease),letter-spacing 1.4s var(--ease)}
-.beat.welcome.on .big{opacity:1;transform:none;transition:opacity .6s ease .18s,transform 1.3s var(--ease) .18s}
-.beat.welcome.gone .kick,.beat.welcome.gone .big{opacity:0;transform:translateY(-.3em);transition:opacity .35s ease,transform .45s ease}
-.beat.welcome .hold{display:grid}
-.beat.welcome .hold>*{grid-area:1/1}
-.beat.welcome .big.sh{background:none;color:rgba(14,11,34,.95);-webkit-text-stroke:.1em rgba(14,11,34,.9);filter:blur(12px)}
-.beat.skipped{visibility:hidden}
-.beat.place .kick{font-size:clamp(18px,2.6vw,28px)}
-.beat.place .tag{font-size:clamp(14px,1.9vw,19px);padding:12px 22px}
-.fx{position:absolute;left:50%;top:50%;width:0;height:0}
-.fx i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:var(--k);opacity:0}
-.fx i.bit{border-radius:2px;height:calc(var(--s) * .45)}
-.fx i.star{border-radius:0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.beat.on .fx i{animation:burst 1.25s cubic-bezier(.12,.75,.3,1) both;animation-delay:calc(.1s + var(--w))}
-@keyframes burst{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--rot))}}
-.fx i.balloon{width:calc(var(--s) * 1.6);height:calc(var(--s) * 1.95);margin:0;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0 9%,var(--k) 34%,color-mix(in srgb,var(--k) 62%,#000) 100%);top:auto;bottom:0}
-.beat.on .fx i.balloon{animation:float 1.5s cubic-bezier(.25,.6,.3,1) both;animation-delay:var(--w)}
-@keyframes float{0%{opacity:0;transform:translate(var(--x),60svh) rotate(-8deg)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * 1.15),var(--y)) rotate(8deg)}}
-.beat .stroke{position:relative;z-index:0;width:min(78vw,620px);height:auto;margin-top:-.15em;overflow:visible}
-.beat .stroke path{fill:none;stroke:var(--c);stroke-width:11;stroke-linecap:round;stroke-dasharray:470;stroke-dashoffset:470;filter:drop-shadow(0 4px 14px rgba(14,11,34,.6))}
-.beat.on .stroke path{stroke-dashoffset:0;transition:stroke-dashoffset .75s cubic-bezier(.6,.05,.25,1) .3s}
-.beat.gone .stroke{opacity:0;transition:opacity .3s ease}
-@media (max-width:899px){.beat .tag{letter-spacing:.1em;max-width:calc(100vw - 48px)}}
-
-.nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;opacity:0;transform:translateY(-14px);transition:opacity .8s ease .15s,transform .8s var(--ease) .15s}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px var(--display)}
-.brand img{width:46px;height:46px;object-fit:contain;transform:scale(1.42)}
-.nav ul{display:none;list-style:none;padding:0;gap:26px;font-weight:700;font-size:15px}
-.nav li a{text-decoration:none;opacity:.9}
-.nav li a:hover{opacity:1;color:var(--teal)}
-.call{flex:none;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-weight:700;font-size:14px;text-decoration:none;backdrop-filter:blur(8px)}
-
-.nav-end{display:flex;gap:8px;align-items:center}
-.menu summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-weight:700;font-size:14px;backdrop-filter:blur(8px)}
-.menu summary::-webkit-details-marker{display:none}
-.menu .panel{position:absolute;left:16px;right:16px;top:70px;display:grid;background:#191339;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:8px;box-shadow:0 24px 50px -18px #000}
-.menu .panel a{padding:13px 14px;text-decoration:none;font:400 20px var(--display)}
-.ch[data-clip=parties]{--morefg:#7c0a37}.ch[data-clip=private]{--morefg:#fff}.ch[data-clip=toddler]{--morefg:#fff}.ch[data-clip=art]{--morefg:#2a1a05}.ch[data-clip=special]{--morefg:#100c28}.ch[data-clip=balloons]{--morefg:#053f3c}
-.ch-text>.more{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:17px 30px;border-radius:999px;background:var(--em);color:var(--morefg);font:700 18px/1 var(--body);text-decoration:none;box-shadow:0 18px 30px -14px rgba(0,0,0,.55);transition:opacity .8s ease,transform 1s var(--ease),translate .3s var(--ease),box-shadow .3s ease}
-.ch.in .ch-text>.more{transition-delay:.3s,.3s,0s,0s}
-.more::after{content:"\2192";font-size:22px;line-height:1;transition:transform .3s var(--ease)}
-.ch-text>.more:hover,.ch-text>.more:focus-visible{translate:0 -4px;box-shadow:0 26px 36px -14px rgba(0,0,0,.65)}
-.more:hover::after,.more:focus-visible::after{transform:translateX(7px)}
-.more:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
-@media (max-width:899px){.bal{scale:.62;transform-origin:top left}.bal.extra{display:none}}
-.copy{position:absolute;z-index:2;left:16px;right:16px;bottom:max(66px,env(safe-area-inset-bottom));pointer-events:none}
-.copy>*{opacity:0;transform:translateY(16px);filter:blur(14px)}
-.eyebrow{font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-h1{font:400 clamp(46px,13vw,92px)/1 var(--display);margin:10px 0 14px}
-h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.lede{font-size:18px;line-height:1.45;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
-.btn.main{background:#fff;color:var(--ink)}
-.btn.alt{border:1px solid rgba(255,255,255,.45)}
-
-.skip{position:absolute;z-index:4;right:16px;bottom:18px;padding:9px 16px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(14,11,34,.45);color:#fff;font:700 13px var(--body);cursor:pointer;backdrop-filter:blur(8px);transition:opacity .4s}
-
-.stage-site .scrim{opacity:1}
-.stage-site .name{opacity:0;filter:blur(12px)}
-.stage-site .nav{opacity:1;transform:none}
-.stage-site .copy{pointer-events:auto}
-.stage-site .copy>*{opacity:1;transform:none;filter:blur(0);transition:opacity .75s ease,transform .9s var(--ease),filter .8s ease}
-.stage-site .copy>:nth-child(1){transition-delay:.25s}.stage-site .copy>:nth-child(2){transition-delay:.38s}
-.stage-site .copy>:nth-child(3){transition-delay:.56s}.stage-site .copy>:nth-child(4){transition-delay:.7s}
-.stage-site .skip{opacity:0;pointer-events:none}
-.instant *{transition:none!important}
-
-.offer{background:var(--ink);overflow:hidden}
-.wrap{max-width:1180px;margin:0 auto}
-.ticker{background:var(--ink);padding:16px 0;overflow:hidden;white-space:nowrap}
-.ticker div{display:inline-block;font:400 clamp(24px,3.4vw,38px)/1.2 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:tick 34s linear infinite;padding-right:.1em}
-@keyframes tick{to{transform:translateX(-50%)}}
-.offer-head{padding:76px 16px 64px;text-align:center;color:#fff}
-.offer-head h2{font:400 clamp(52px,10vw,112px)/1 var(--display);letter-spacing:-.02em}
-.offer-head h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.offer-head p{margin:14px auto 0;color:#c9c5e0;font-size:18px;max-width:30em;line-height:1.45}
-
-.ch{--p:0;position:relative;overflow:hidden;display:grid;gap:44px;align-items:center;padding:72px 16px 84px;background:linear-gradient(180deg,var(--edge) 0,transparent 16%,transparent 84%,var(--edge) 100%),var(--bg);color:var(--fg)}
-.ch[data-clip=parties]{--edge:#a30f4a;--bg:radial-gradient(90% 90% at 75% 40%,#c4145a 0%,#a30f4a 100%);--fg:#fff;--sub:rgba(255,255,255,.9);--em:#ffe3ec;--ring:rgba(255,255,255,.75)}
-.ch[data-clip=private]{--edge:#ffc9dc;--bg:radial-gradient(90% 90% at 25% 40%,#ffe9f0 0%,#ffc9dc 100%);--fg:#3f0f2c;--sub:#6b2a4c;--em:#a30f4a;--ring:rgba(194,24,91,.6)}
-.ch[data-clip=toddler]{--edge:#ffbe1f;--bg:radial-gradient(90% 90% at 75% 40%,#ffdb5c 0%,#ffbe1f 100%);--fg:#2a1a05;--sub:#4c3510;--em:#9c2013;--ring:rgba(42,26,5,.55)}
-.ch[data-clip=art]{--edge:#4d23b8;--bg:radial-gradient(90% 90% at 25% 40%,#6535dc 0%,#4d23b8 100%);--fg:#fff;--sub:rgba(255,255,255,.9);--em:#ffdc66;--ring:rgba(255,255,255,.7)}
-.ch[data-clip=special]{--edge:#100c28;--bg:radial-gradient(90% 90% at 75% 40%,#2a1d6b 0%,#100c28 100%);--fg:#fff;--sub:#d6d2ec;--em:#46e8e2;--ring:rgba(120,178,255,.8)}
-.ch[data-clip=balloons]{--edge:#056661;--bg:radial-gradient(90% 90% at 25% 40%,#08716c 0%,#056661 100%);--fg:#fff;--sub:#fff;--em:#fff0c4;--ring:rgba(255,255,255,.75)}
-.ghost{-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 45%,transparent 92%);position:absolute;left:50%;top:84%;font:400 clamp(130px,25vw,400px)/1 var(--display);white-space:nowrap;color:var(--fg);opacity:.1;transform:translate(calc(-50% + var(--p)*16vw),-50%);pointer-events:none}
-.bal{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--s)*1px);transform:translateY(calc(var(--p)*var(--v)*1px));pointer-events:none}
-.bal svg{display:block;width:100%;overflow:visible;animation:bob 5.5s ease-in-out infinite alternate;animation-delay:var(--d)}
-@keyframes bob{from{transform:translateY(-9px) rotate(-3deg)}to{transform:translateY(11px) rotate(3deg)}}
-.ch-text,.ch-media{z-index:1}
-.ch-text{position:relative}
-.ch-text>*{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s var(--ease)}
-.ch-text>:nth-child(2){transition-delay:.1s}.ch-text>:nth-child(3){transition-delay:.2s}.ch-text>:nth-child(4){transition-delay:.3s}
-.ch.in .ch-text>*{opacity:1;transform:none}
-.num{display:flex;align-items:center;gap:12px;font:500 22px var(--body);color:var(--em)}
-.num::after{content:"";height:2px;width:0;background:var(--em);transition:width 1.1s var(--ease) .25s}
-.ch.in .num::after{width:88px}
-.ch h3{font:400 clamp(46px,7.4vw,92px)/1 var(--display);letter-spacing:-.02em;margin:14px 0 16px}
-.ch h3 em{font-style:normal;color:var(--em);padding-right:.08em}
-.ch p{color:var(--sub);font-size:20px;line-height:1.5;max-width:26em}
-
-.ch-media{position:relative;width:min(66vw,400px);aspect-ratio:9/13;margin:0 auto}
-.orbit{color:var(--ring);position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;overflow:visible;opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--p)*95deg));transition:opacity 1s ease .2s}
-.ch.in .orbit{opacity:1}
-.arch{position:absolute;inset:0;overflow:hidden;background:#e9e3f7;clip-path:inset(100% 0 0 0 round 999px 999px 0 0);transition:clip-path 1.15s var(--ease);box-shadow:0 30px 60px -28px rgba(50,30,120,.45)}
-.ch.in .arch{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}
-.arch video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1.1 + var(--p)*.08))}
-.float{position:absolute;z-index:2;width:50%;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff;border-radius:18px;box-shadow:0 18px 40px -16px rgba(30,20,80,.5);opacity:0;scale:.82;transition:opacity .7s ease .3s,scale .9s var(--ease) .3s}
-.ch.in .float{opacity:1;scale:1}
-.float.a{left:-20%;top:9%;transform:translateY(calc(var(--p)*-95px)) rotate(calc(-7deg + var(--p)*9deg))}
-.float.b{right:-20%;bottom:5%;transform:translateY(calc(var(--p)*105px)) rotate(calc(6deg - var(--p)*9deg))}
-
-.love{--p:0;--fg:#3f0f2c;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffae96 0,transparent 14%,transparent 86%,#ffae96 100%),radial-gradient(90% 90% at 70% 35%,#ffd2bf 0%,#ffae96 100%);color:#3f0f2c;padding:84px 16px 96px}
-.love-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;display:grid;gap:34px}
-.love-in>*{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s var(--ease)}
-.love.in .love-in>*{opacity:1;transform:none}
-.love.in .love-in>:nth-child(2){transition-delay:.12s}.love.in .love-in>:nth-child(3){transition-delay:.24s}
-.love .eyebrow{color:#8f0d40}
-.love h2{font:400 clamp(50px,9vw,104px)/1 var(--display);letter-spacing:-.015em;margin:10px 0 18px}
-.love h2 em{font-style:normal;color:#8f0d40}
-.score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.score b{font:400 58px/1 var(--display)}
-.stars{display:flex;gap:3px}
-.stars svg{width:26px;height:26px;fill:#8f0d40}
-.score span{font-weight:700;font-size:18px}
-.love .btn{margin-top:24px;background:#3f0f2c;color:#fff;display:inline-flex;align-items:center;gap:10px}
-.love .btn::after{content:"\2192";font-size:20px;line-height:1}
-.pull{margin:0;background:#3f0f2c;color:#fff;border-radius:28px;padding:34px 28px;transform:rotate(-1.2deg);box-shadow:0 34px 56px -30px rgba(63,15,44,.85)}
-.pull p{font:400 clamp(34px,4.6vw,58px)/1.08 var(--display);color:#fff}
-.pull cite{display:block;margin-top:18px;font:700 16px var(--body);font-style:normal;color:#ffd2bf}
-.loves{display:grid;gap:14px}
-.loves figure{margin:0;display:flex;flex-direction:column;background:#fff3ec;border-radius:24px;padding:26px 24px;box-shadow:0 24px 40px -30px rgba(63,15,44,.7)}
-.loves .stars svg{width:18px;height:18px}
-.loves blockquote{margin:14px 0 18px;font-size:18px;line-height:1.5;color:#4a1a38}
-.loves figcaption{margin-top:auto;font:400 22px var(--display);color:#8f0d40}
-.breath{--p:0;--q:0;position:relative;height:clamp(190px,34vh,300px);overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--a),var(--b))}
-@supports (background:linear-gradient(in oklch,red,blue)){.breath{background:linear-gradient(180deg in oklch,var(--a),var(--b))}}
-.breath .mark{position:absolute;left:50%;top:50%;width:2px;height:66%;margin:-33% 0 0 -1px;margin-top:0;transform:translateY(-50%);color:var(--o)}
-.breath .mark::before,.breath .mark::after{content:"";position:absolute;left:0;width:2px;height:calc(50% - 26px);background:currentColor;opacity:.75;transform:scaleY(var(--q));transition:none}
-.breath .mark::before{top:0;transform-origin:50% 100%}
-.breath .mark::after{bottom:0;transform-origin:50% 0}
-.breath .mark svg{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;fill:currentColor;transform:rotate(calc(var(--p)*200deg)) scale(calc(.55 + var(--q)*.6))}
-.closing{background:var(--ink);color:#fff;text-align:center;padding:96px 16px}
-.closing h2{font:400 clamp(48px,9vw,104px)/1.02 var(--display);letter-spacing:-.02em}
-.closing em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.closing .cta{justify-content:center;margin-top:28px}
-footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.12);color:#c9c5e0;padding:28px 16px;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
-
-@media (min-width:900px){
-  .scrim{background:linear-gradient(180deg,rgba(14,11,34,.55) 0%,rgba(14,11,34,0) 24%),linear-gradient(90deg,rgba(14,11,34,.9) 0%,rgba(14,11,34,.68) 42%,rgba(14,11,34,.2) 78%,rgba(14,11,34,.12) 100%)}
-  .nav{padding:18px 40px}
-  .nav ul{display:flex}
-  .menu{display:none}
-  .copy{left:clamp(40px,7vw,120px);right:auto;bottom:auto;top:50%;margin-top:-210px;width:min(46vw,620px)}
-  h1{font-size:clamp(64px,6.6vw,104px)}
-  .lede{font-size:20px}
-  .skip{right:32px;bottom:26px}
-  .breath{height:clamp(300px,52vh,520px);overflow:visible;z-index:2}
-  .offer-head{padding-top:120px}
-  .ch{grid-template-columns:1fr 1fr;gap:60px;padding:clamp(80px,11vh,130px) max(40px,calc((100vw - 1180px)/2));min-height:100vh}
-  .ch:nth-of-type(even) .ch-media{order:-1;justify-self:start;margin-left:2vw;margin-right:0}
-  .ch:nth-of-type(even) .ch-text{padding-left:6vw}
-  .ch-media{width:min(34vw,480px);justify-self:end;margin-right:2vw;margin-left:0}
-  .love{padding:130px max(40px,calc((100vw - 1180px)/2))}
-  .love-in{grid-template-columns:1fr 1fr;gap:56px 70px;align-items:center}
-  .loves{grid-column:1/-1;grid-template-columns:repeat(6,1fr);gap:20px}
-  .loves figure{grid-column:span 2;padding:32px 30px}
-  .loves figure:nth-child(n+4){grid-column:span 3}
-  .pull{padding:46px 44px}
-  .closing{padding:140px 40px}
-  footer{padding:28px 40px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ticker div{animation:none}
-  .stage-site .slide.on,.stage-site .slide.out{animation:none}
-  .bal svg{animation:none}
-  .breath{--q:1}
-  .love-in>*{transition:none}
-  .ch-text>*,.num::after,.orbit,.arch,.float{transition:none}
-}
-/* the six links only fit on one line from 1100px; narrower screens use Menu */
-@media (min-width:900px) and (max-width:1099px){.nav ul{display:none!important}.menu{display:block!important}}
-.nav li a{white-space:nowrap}
-
-/* ---- Scroll polish: letters pop in, bursts, shines (only when motion is allowed; see the last script) ---- */
-.js-pop .lw{display:inline-block;white-space:nowrap}
-.js-pop .lp{display:inline-block;opacity:0;transform:translateY(.5em) scale(.4) rotate(var(--r))}
-.js-pop .in .lp{animation:pop .66s cubic-bezier(.3,1.75,.5,1) both;animation-delay:calc(var(--d0,.1s) + var(--i) * 28ms)}
-.js-pop .in h3 em .lp,.js-pop .love.in h2 em .lp{animation:pop .66s cubic-bezier(.3,1.75,.5,1) both,glint .8s ease-in-out both;animation-delay:calc(var(--d0,.1s) + var(--i) * 28ms),calc(var(--d0,.1s) + .8s + var(--i) * 55ms)}
-.js-pop .ch[data-clip=toddler].in h3 .lp{animation:pop .66s cubic-bezier(.3,1.75,.5,1) both,wig .26s ease-in-out 4 alternate;animation-delay:calc(var(--d0) + var(--i) * 28ms),calc(var(--d0) + .62s + var(--i) * 28ms)}
-@keyframes glint{45%{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.95),0 0 5px #fff}}
-.js-pop .ch h3,.js-pop .offer-head h2,.js-pop .closing h2{position:relative;isolation:isolate}
-.pfx{position:absolute;left:var(--fx-x,34%);top:50%;width:0;height:0;pointer-events:none;z-index:-1}
-.pfx i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:var(--k);opacity:0}
-.pfx i.bit{border-radius:2px;height:calc(var(--s) * .45)}
-.pfx i.star{border-radius:0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.pfx i.balloon{width:calc(var(--s) * 1.6);height:calc(var(--s) * 1.95);margin:0;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0 9%,var(--k) 34%,color-mix(in srgb,var(--k) 62%,#000) 100%)}
-.in .pfx i{animation:burst 1.35s cubic-bezier(.12,.75,.3,1) both;animation-delay:calc(var(--d0,.1s) + .25s + var(--w))}
-.in .pfx i.balloon{animation:rise-up 2.4s cubic-bezier(.25,.6,.3,1) both;animation-delay:calc(var(--d0,.1s) + var(--w))}
-@keyframes rise-up{0%{opacity:0;transform:translate(var(--x),300px) rotate(-8deg)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * 1.2),var(--y)) rotate(8deg)}}
-.js-pop .ch h3 em{position:relative;display:inline-block;isolation:isolate}
-.brush{position:absolute;left:-6%;bottom:-.1em;width:112%;height:.34em;overflow:visible;z-index:-1}
-.brush path{fill:none;stroke:#ff6fb5;stroke-width:14;stroke-linecap:round;stroke-dasharray:470;stroke-dashoffset:470}
-.in .brush path{stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.6,.05,.25,1) .85s}
-
-/* Gradient words get a light that sweeps across them. */
-.offer-head em,.closing em,.copy h1 em{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) no-repeat,var(--grad);background-size:260% 100%,100% 100%;background-position:170% 0,0 0;-webkit-background-clip:text;background-clip:text}
-@keyframes shine{from{background-position:170% 0,0 0}to{background-position:-70% 0,0 0}}
-@keyframes shine-loop{0%{background-position:170% 0,0 0}28%,100%{background-position:-70% 0,0 0}}
-.js-pop .offer-head em,.js-pop .closing em{display:inline-block;--r:-6deg;opacity:0;transform:translateY(.4em) scale(.4) rotate(-6deg)}
-.js-pop .offer-head.in em{animation:pop .85s cubic-bezier(.3,1.6,.5,1) .3s both,shine 1.4s ease-in-out 1.15s both}
-.js-pop .closing.in em{animation:pop .85s cubic-bezier(.3,1.6,.5,1) .4s both,shine-loop 5s ease-in-out 1.25s infinite}
-.js-pop.stage-site .copy h1 em{animation:shine 1.6s ease-in-out 1.5s both}
-.js-pop .closing.in .btn.main{animation:ring 2.2s ease-out 1.6s 3}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(70,232,226,.75)}100%{box-shadow:0 0 0 22px rgba(70,232,226,0)}}
-.js-pop.motion-paused .closing.in em{animation:pop .85s cubic-bezier(.3,1.6,.5,1) .4s both}
-.js-pop.motion-paused .closing.in .btn.main{animation:none}
-
-/* Reviews: stars pop, numbers count, cards rise, the big quote writes on. */
-.js-pop .love .stars svg{transform:scale(0) rotate(-90deg);transition:transform .55s cubic-bezier(.3,1.8,.5,1)}
-.js-pop .love .go .stars svg,.js-pop .love .go.stars svg,.js-pop .loves figure.go .stars svg{transform:none}
-.js-pop .love .stars svg:nth-child(2){transition-delay:.08s}.js-pop .love .stars svg:nth-child(3){transition-delay:.16s}
-.js-pop .love .stars svg:nth-child(4){transition-delay:.24s}.js-pop .love .stars svg:nth-child(5){transition-delay:.32s}
-.js-pop .score .stars svg{transition-duration:.6s}
-.js-pop .loves figure{opacity:0;translate:0 36px;transition:opacity .7s ease,translate .9s var(--ease),box-shadow .4s ease;transition-delay:calc(var(--k) * .12s)}
-.js-pop .loves figure.go{opacity:1;translate:none}
-.js-pop .loves figure.go .stars svg{transition-delay:calc(var(--k) * .12s + .25s + var(--n) * .08s)}
-.js-pop .loves figure.go:hover{translate:0 -6px;box-shadow:0 34px 50px -30px rgba(63,15,44,.85);transition-delay:0s}
-.js-pop .pull .pw{display:inline-block;opacity:0;translate:0 .35em;filter:blur(6px);transition:opacity .5s ease,translate .7s var(--ease),filter .6s ease;transition-delay:calc(.45s + var(--i) * .07s)}
-.js-pop .love.in .pull .pw{opacity:1;translate:none;filter:none}
-</style>
 <link rel="stylesheet" href="assets/access.css">
+<style>
+:root { --cream:#fbf6f0; --lilac:#e9dfee; --plum:#2a1037; --ink:#33203f; --soft:#66546f; --gold:#dcb562; --teal:#0b7774;
+  --serif:'Newsreader',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --script:'Allura',cursive; --side:clamp(20px,5vw,72px); --ease:cubic-bezier(.2,.7,.2,1); }
+* { box-sizing:border-box; margin:0; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; overflow-x:clip; }
+body { font:400 17px/1.6 var(--sans); background:var(--cream); color:var(--ink); overflow-x:clip; -webkit-font-smoothing:antialiased; }
+img { display:block; width:100%; height:100%; object-fit:cover; }
+a { color:inherit; }
+h1, h2, h3 { font-family:var(--serif); font-weight:300; line-height:1.06; letter-spacing:-.015em; text-wrap:balance; }
+h2 { font-size:clamp(2.5rem,5.6vw,4.6rem); }
+h1 em, h2 em { font:400 1.32em/.8 var(--script); letter-spacing:0; color:var(--teal); padding-right:.06em; }
+h3 em { font-style:normal; }
+section { padding:clamp(76px,10vw,140px) var(--side); }
+.lede { max-width:34em; color:var(--soft); margin-top:1.1rem; font-size:1.1rem; text-wrap:balance; }
+.btn { display:inline-block; padding:.85em 1.7em; border:1px solid var(--ink); border-radius:99px; background:var(--ink); color:var(--cream); font:500 1rem/1.3 var(--sans); text-decoration:none; transition:background .3s, color .3s; }
+.btn.ghost { background:none; color:inherit; }
+.btn:hover { background:var(--gold); border-color:var(--gold); color:var(--plum); }
+.row { display:flex; flex-wrap:wrap; gap:12px; margin-top:2.2rem; }
+.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:20px; }
+:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+.js .rise { opacity:0; transform:translateY(34px); transition:opacity .9s ease, transform .9s var(--ease); transition-delay:calc(var(--i,0) * 120ms); }
+.js .rise.in { opacity:1; transform:none; }
+
+header { position:fixed; inset:0 0 auto; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:18px var(--side); color:#fff; transition:padding .4s, background .4s, color .4s, box-shadow .4s, opacity .8s; }
+.past header { padding-block:9px; color:var(--ink); background:rgba(251,246,240,.92); backdrop-filter:blur(10px); box-shadow:0 1px 0 #e2d5e6; }
+.logo { display:flex; align-items:center; gap:.6em; font:400 1.3rem var(--serif); text-decoration:none; white-space:nowrap; }
+.logo img { width:42px; height:42px; }
+nav { display:flex; align-items:center; gap:22px; font-size:1rem; }
+.links { display:flex; gap:clamp(14px,1.8vw,28px); }
+.links a, .menu a { text-decoration:none; }
+.links a:hover { text-decoration:underline; text-underline-offset:.35em; }
+header .btn { padding:.6em 1.3em; background:#fff; border-color:#fff; color:var(--plum); }
+.past header .btn { background:var(--ink); border-color:var(--ink); color:var(--cream); }
+header .btn:hover, .past header .btn:hover { background:var(--gold); border-color:var(--gold); color:var(--plum); }
+.menu { display:none; position:relative; }
+.menu summary { cursor:pointer; list-style:none; padding:.6em .4em; }
+.menu summary::-webkit-details-marker { display:none; }
+.menu div { position:absolute; right:0; top:calc(100% + 10px); min-width:220px; padding:12px; border-radius:20px; background:var(--cream); color:var(--ink); box-shadow:0 30px 60px -20px rgba(42,16,55,.5); }
+.menu div a { display:block; padding:.6em .8em; }
+
+/* opening: an arch-shaped window on the room, widening until it is the whole screen */
+.hero { position:relative; height:100svh; min-height:580px; padding-block:0; display:grid; align-items:end; background:var(--plum); color:#fff; overflow:hidden; }
+.window { position:absolute; inset:0; }
+.window img { object-position:50% 45%; }
+.window::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(42,16,55,.55) 0,rgba(42,16,55,.12) 26%,rgba(42,16,55,.3) 48%,rgba(42,16,55,.93) 100%); }
+.hero .copy { position:relative; padding-bottom:clamp(48px,8vh,92px); }
+h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
+.hero em, .finale em { color:var(--gold); white-space:nowrap; }
+.hero .lede, .finale p { color:rgba(255,255,255,.88); }
+.hero .btn:not(:hover), .finale .btn:not(:hover) { background:#fff; border-color:#fff; color:var(--plum); }
+.hero .btn.ghost:not(:hover), .finale .btn.ghost:not(:hover) { background:none; border-color:rgba(255,255,255,.7); color:#fff; }
+.welcome { display:none; }
+.opening header { opacity:0; }
+.opening .copy > * { opacity:0; transform:translateY(26px); }
+.copy > * { transition:opacity .9s ease, transform .9s var(--ease); }
+.copy > :nth-child(2) { transition-delay:.12s; } .copy > :nth-child(3) { transition-delay:.24s; }
+.film .window { --w:min(34vw,210px); animation:open 3s cubic-bezier(.75,0,.2,1) both; }
+.film .window img { animation:settle 3s cubic-bezier(.75,0,.2,1) both; }
+.film .window::after { animation:shade 3s ease both; }
+.film .welcome { display:block; position:absolute; inset:auto 0 15%; text-align:center; font:400 clamp(2.6rem,7vw,4.6rem)/1 var(--script); color:var(--gold); animation:hello 1.7s ease both; }
+@keyframes open { 0% { clip-path:inset(30% calc(50% - var(--w)) 30% calc(50% - var(--w)) round 210px 210px 0 0); opacity:0; } 14%,34% { clip-path:inset(17% calc(50% - var(--w)) 27% calc(50% - var(--w)) round 210px 210px 0 0); opacity:1; } 100% { clip-path:inset(0 0 0 0 round 0 0 0 0); } }
+@keyframes settle { 0% { transform:scale(1.15); } }
+@media (min-width:861px) { @keyframes settle { 0%,34% { object-position:50% 38%; transform:translate(15%,15%) scale(1.3); } } }
+@keyframes shade { 0%,55% { opacity:0; } }
+@keyframes hello { 0% { opacity:0; transform:translateY(14px); } 30%,65% { opacity:1; transform:none; } 100% { opacity:0; } }
+
+/* what we do */
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(34px,4.4vw,64px) clamp(16px,2.6vw,38px); margin-top:clamp(34px,4.4vw,60px); padding:clamp(22px,3.6vw,56px); background:var(--lilac); border-radius:clamp(26px,3vw,44px); list-style:none; }
+.cards li { position:relative; display:flex; flex-direction:column; align-items:flex-start; }
+.arch { position:relative; width:100%; aspect-ratio:4/5; border-radius:999px 999px 0 0; overflow:hidden; background:#d8c8e0; }
+.arch img { position:absolute; inset:0; transition:opacity .7s, transform 1.4s var(--ease); }
+.arch .second { opacity:0; }
+.cards h3 { font-size:clamp(1.6rem,2.3vw,2.1rem); margin-top:1.2rem; }
+.cards p { margin:.5rem 0 .9rem; color:var(--soft); }
+.cards a { margin-top:auto; font-weight:500; text-underline-offset:.35em; text-decoration-color:var(--gold); text-decoration-thickness:2px; }
+.cards a::after { content:""; position:absolute; inset:0; }
+@media (hover:hover) { .cards li:hover img { transform:scale(1.05); } .cards li:hover .second { opacity:1; } .cards li:hover a { color:var(--teal); } }
+
+/* the wheel: script adds .wheel; the section is tall, the panel pins, and scrolling fills the ring. Without it the plain list stays. */
+#why { padding-top:0; }
+.why { margin-top:40px; }
+.why div { padding:1.3em 0; border-top:1px solid #d9cade; }
+.why dt { font:300 1.8rem/1.15 var(--serif); }
+.why dd { margin:.3em 0 0; color:var(--soft); }
+.shots, .dial svg { display:none; }
+#why.wheel { height:420vh; padding-block:0; }
+.wheel .pin { position:sticky; top:0; height:100svh; display:grid; grid-template-rows:auto 1fr; gap:clamp(14px,2.5vh,28px); padding:88px 0 22px; }
+.wheel .panel { display:grid; grid-template-columns:1fr 1fr; min-height:0; border-radius:clamp(26px,3vw,44px); overflow:hidden; background:var(--plum); color:#fff; }
+.wheel .shots { display:block; position:relative; }
+.wheel .shots img { position:absolute; inset:0; opacity:0; transform:scale(1.06); transition:opacity .8s, transform 1.6s var(--ease); }
+.wheel .dial { display:grid; place-items:center; padding:18px; min-height:0; }
+.wheel .why { position:relative; margin:0; width:min(100%,60vh); aspect-ratio:1; }
+.wheel .dial svg { display:block; position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke-width:.3; }
+.wheel circle { stroke:rgba(255,255,255,.28); }
+.wheel circle + circle { stroke:var(--gold); stroke-width:.9; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:var(--p,1); transition:stroke-dashoffset .7s ease; }
+.wheel .why div { position:absolute; inset:0; display:grid; place-content:center; gap:.6em; padding:14%; text-align:center; border:0; opacity:0; transform:translateY(14px); transition:opacity .5s, transform .5s; counter-increment:why; }
+.wheel .why div::before { content:counter(why); font:400 3.4rem/1 var(--script); color:var(--gold); }
+.wheel .why dt { font-size:clamp(1.5rem,2.6vh + 1vw,2.7rem); line-height:1.1; text-wrap:balance; }
+.wheel .why dd { margin:0; color:rgba(255,255,255,.84); font-size:clamp(.95rem,2vh,1.12rem); line-height:1.5; text-wrap:balance; }
+.wheel .shots .on, .wheel .why .on { opacity:1; transform:none; }
+
+#work { background:var(--lilac); margin-top:clamp(60px,8vw,110px); padding-inline:0; }
+#work .top { padding-inline:var(--side); }
+.arrows { display:flex; gap:8px; }
+.arrows button { width:54px; height:54px; border-radius:50%; border:1px solid var(--ink); background:none; color:inherit; font-size:1.2rem; cursor:pointer; }
+.arrows button:hover { background:var(--ink); color:var(--cream); }
+.rail { display:flex; gap:clamp(12px,1.8vw,26px); overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--side); padding:clamp(30px,4vw,54px) var(--side) 6px; scrollbar-width:none; }
+.rail::-webkit-scrollbar { display:none; }
+.rail figure { flex:0 0 min(76vw,410px); scroll-snap-align:start; }
+.rail img { height:auto; aspect-ratio:4/5; border-radius:14px; }
+.rail figcaption { margin-top:.8rem; font:300 1.55rem/1.15 var(--serif); }
+
+.score { display:flex; align-items:center; gap:16px; }
+.score b { font:300 clamp(3.4rem,5.6vw,4.8rem)/.9 var(--serif); }
+.score > span { display:grid; line-height:1.4; }
+.stars { color:#a87a22; letter-spacing:.16em; font-size:1.2rem; }
+.quotes { display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(12px,1.6vw,22px); margin-top:clamp(32px,4.4vw,60px); }
+.quotes figure { grid-column:span 2; display:flex; flex-direction:column; gap:1.4rem; padding:clamp(24px,2.6vw,38px); background:#fff; border-radius:26px; }
+.quotes figure:nth-child(-n+2) { grid-column:span 3; background:var(--lilac); }
+.quotes blockquote { font:300 clamp(1.2rem,1.5vw,1.4rem)/1.42 var(--serif); }
+.quotes figure:nth-child(-n+2) blockquote { font-size:clamp(1.35rem,2vw,1.85rem); line-height:1.32; }
+.quotes figcaption { margin-top:auto; color:var(--soft); }
+
+.finale { min-height:min(88svh,800px); display:grid; place-content:center; justify-items:center; text-align:center; background:var(--plum); color:#fff; }
+.finale h2 { font-size:clamp(3.2rem,9vw,8rem); }
+.finale p { margin-top:1.6rem; font-size:1.15rem; }
+.finale .row { justify-content:center; }
+.finale :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color:var(--gold); }
+footer { padding:44px var(--side) 40px; text-align:center; background:var(--plum); color:rgba(255,255,255,.82); border-top:1px solid rgba(255,255,255,.16); }
+footer b { font:300 1.7rem var(--serif); color:#fff; }
+footer p { margin-top:.7rem; }
+footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
+
+@media (max-width:1080px) { .links { display:none; } .menu { display:block; } }
+@media (max-width:860px) {
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); margin-inline:-10px; padding:22px 14px 30px; gap:34px 14px; }
+  .cards p { font-size:1rem; line-height:1.45; }
+  .cards h3 { font-size:1.45rem; }
+  .quotes figure, .quotes figure:nth-child(-n+2) { grid-column:1/-1; }
+  .arrows { display:none; }
+  .wheel .panel { grid-template-columns:1fr; grid-template-rows:42% 1fr; margin-inline:-10px; }
+  .wheel .why { width:min(100%,40svh); }
+  .wheel .why div { padding:11%; gap:.35em; }
+  .wheel .why div::before { font-size:2.4rem; }
+}
+@media (max-width:480px) { header .btn { display:none; } .logo { font-size:1.2rem; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; animation:none !important; } .js .rise { opacity:1; transform:none; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="playing">
+<body>
 <a class="skip-link" href="#content">Skip to content</a>
-<section class="hero" id="top">
-  <div class="media">
-    <img class="slide on" style="--pos:44.6%" src="assets/slides/playroom.jpg" alt="The playroom at Our Little Village, with a painted sky mural, playhouse and green turf">
-    <video id="film" muted playsinline preload="auto"></video>
-  </div>
-  <div class="scrim"></div>
-  <div class="beats" id="beats" aria-hidden="true"></div>
-  <div class="gather" id="gather" aria-hidden="true"></div>
-  <div class="name" id="name" aria-hidden="true"></div>
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>Our Little Village</span></a>
-    <ul>
-      <li><a href="parties.html">Parties</a></li>
-      <li><a href="private-events.html">Private Events</a></li>
-      <li><a href="toddler-classes.html">Classes</a></li>
-      <li><a href="art-classes.html">Creative Arts</a></li>
-      <li><a href="special-events.html">Special Events</a></li>
-      <li><a href="balloons-backdrops.html">GO OLV</a></li>
-    </ul>
-    <div class="nav-end">
-      <details class="menu"><summary>Menu</summary><div class="panel"><a href="parties.html">Parties</a><a href="private-events.html">Private Events</a><a href="toddler-classes.html">Classes</a><a href="art-classes.html">Creative Arts</a><a href="special-events.html">Special Events</a><a href="balloons-backdrops.html">GO OLV</a><a href="contact.html">Contact</a></div></details>
-      <a class="call" href="contact.html">Contact us</a>
-    </div>
-  </nav>
+<header>
+  <a class="logo" href="#top"><img src="assets/logo-badge.png" alt="">Our Little Village</a>
+  <nav aria-label="Main"><div class="links"><a href="parties.html">Parties</a><a href="private-events.html">Private Events</a><a href="toddler-classes.html">Classes</a><a href="art-classes.html">Creative Arts</a><a href="special-events.html">Special Events</a><a href="balloons-backdrops.html">GO OLV</a></div>
+    <details class="menu"><summary>Menu</summary><div><a href="parties.html">Parties</a><a href="private-events.html">Private Events</a><a href="toddler-classes.html">Classes</a><a href="art-classes.html">Creative Arts</a><a href="special-events.html">Special Events</a><a href="balloons-backdrops.html">GO OLV</a><a href="contact.html">Contact</a></div></details>
+    <a class="btn" href="contact.html">Contact us</a></nav>
+</header>
+
+<section id="top" class="hero">
+  <div class="window"><img src="assets/slides/playroom.jpg" alt="The playroom at Our Little Village, with a painted sky mural, playhouse and green turf"></div>
+  <p class="welcome" aria-hidden="true">Our Little Village</p>
   <div class="copy" id="content" tabindex="-1">
-    <p class="eyebrow">Staten Island, NY</p>
-    <h1>Events &amp; decor for <em>your village.</em></h1>
-    <p class="lede">Custom backdrops, balloon arches and hand-made centerpieces, plus art and toddler classes.</p>
-    <div class="cta"><a class="btn main" href="#offer">See what we offer</a><a class="btn alt" href="contact.html">Get in touch</a></div>
+    <h1>Events &amp; decor for <em>your village</em></h1>
+    <p class="lede">Parties, classes and custom balloon decor, all under one roof in Staten Island.</p>
+    <div class="row"><a class="btn" href="contact.html">Plan your party</a><a class="btn ghost" href="#offer">See what we do</a></div>
   </div>
-  <button class="skip" id="skip" type="button">Skip intro</button>
 </section>
 
-<main class="offer" id="offer">
-  <div class="ticker" aria-hidden="true"><div>Balloon arches &#10022; Custom backdrops &#10022; Hand-made centerpieces &#10022; Art classes &#10022; Toddler classes &#10022; Parties &#10022; Balloon arches &#10022; Custom backdrops &#10022; Hand-made centerpieces &#10022; Art classes &#10022; Toddler classes &#10022; Parties &#10022;&nbsp;</div></div>
+<main>
+<section class="offer" id="offer">
   <!-- cms:what-we-do (built from content/home.json by cms/build.py) -->
-  <header class="offer-head"><h2>What <em>we do</em></h2><p>From kids&#x27; parties to every other kind of celebration, here&#x27;s how we can help.</p></header>
-
-  <article class="ch" data-clip="parties">
-    <div class="ch-text"><span class="num">01</span><h3>Birthday <em>Parties</em></h3><p>Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.</p><a class="more" href="parties.html">Explore parties</a></div>
-    <div class="ch-media"><div class="arch"></div>
-      <img class="float a" loading="lazy" src="assets/work/parties-a.jpg" alt="Strawberry-themed birthday centerpiece on a pink table">
-      <img class="float b" loading="lazy" src="assets/work/parties-b.jpg" alt="Teacup tower centerpiece with spring flowers"></div>
-  </article>
-  <article class="ch" data-clip="private">
-    <div class="ch-text"><span class="num">02</span><h3>Private Events &amp; <em>Playdates</em></h3><p>Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.</p><a class="more" href="private-events.html">Explore private events</a></div>
-    <div class="ch-media"><div class="arch"></div>
-      <img class="float a" loading="lazy" src="assets/work/private-a.jpg" alt="Tea party table setting with roses and a sprinkled donut">
-      <img class="float b" loading="lazy" src="assets/work/private-b.jpg" alt="Event room with pink dressed tables and draped ceiling"></div>
-  </article>
-  <article class="ch" data-clip="toddler">
-    <div class="ch-text"><span class="num">03</span><h3>Weekly <em>Classes</em></h3><p>Toddler Tuesday open play and Drop-Off &amp; Play Thursday, plus pop-ups from special guest teachers.</p><a class="more" href="toddler-classes.html">Explore weekly classes</a></div>
-    <div class="ch-media"><div class="arch"></div>
-      <img class="float a" loading="lazy" src="assets/work/toddler-a.jpg" alt="Brightly colored wooden building blocks">
-      <img class="float b" loading="lazy" src="assets/work/screenshot-2026-11-12-at-25821-pm.png" alt="Pink rice in a sensory play bin"></div>
-  </article>
-  <article class="ch" data-clip="art">
-    <div class="ch-text"><span class="num">04</span><h3>Creative <em>Arts</em></h3><p>Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.</p><a class="more" href="art-classes.html">Explore creative arts</a></div>
-    <div class="ch-media"><div class="arch"></div>
-      <img class="float a" loading="lazy" src="assets/work/art-a.jpg" alt="Handmade colorful mosaic plate">
-      <img class="float b" loading="lazy" src="assets/work/art-b.jpg" alt="Hand squeezing red paint onto a palette"></div>
-  </article>
-  <article class="ch" data-clip="special">
-    <div class="ch-text"><span class="num">05</span><h3>Special <em>Events</em></h3><p>Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.</p><a class="more" href="special-events.html">Explore special events</a></div>
-    <div class="ch-media"><div class="arch"></div>
-      <img class="float a" loading="lazy" src="assets/work/special-a.jpg" alt="Glitter guitar display with purple and teal balloons">
-      <img class="float b" loading="lazy" src="assets/work/special-b.jpg" alt="Giant wine glass display with a burgundy and gold balloon garland"></div>
-  </article>
-  <article class="ch" data-clip="balloons">
-    <div class="ch-text"><span class="num">06</span><h3>GO <em>OLV</em></h3><p>We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.</p><a class="more" href="balloons-backdrops.html">Explore GO OLV</a></div>
-    <div class="ch-media"><div class="arch"></div>
-      <img class="float a" loading="lazy" src="assets/work/balloons-a.jpg" alt="Two balloon columns in purple, black and pink">
-      <img class="float b" loading="lazy" src="assets/work/balloons-b.jpg" alt="Peach, olive and gold balloon arch in a doorway"></div>
-  </article>
-
+  <h2 class="rise">What <em>we do</em></h2>
+  <p class="lede rise" style="--i:1">From kids&#x27; parties to every other kind of celebration, here&#x27;s how we can help.</p>
+  <ul class="cards">
+    <li class="rise" style="--i:0"><div class="arch"><img loading="lazy" src="assets/work/parties-a.jpg" alt="Strawberry-themed birthday centerpiece on a pink table"><img class="second" loading="lazy" src="assets/work/parties-b.jpg" alt="Teacup tower centerpiece with spring flowers"></div><h3>Birthday <em>Parties</em></h3><p>Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.</p><a href="parties.html">Explore parties</a></li>
+    <li class="rise" style="--i:1"><div class="arch"><img loading="lazy" src="assets/work/private-a.jpg" alt="Tea party table setting with roses and a sprinkled donut"><img class="second" loading="lazy" src="assets/work/private-b.jpg" alt="Event room with pink dressed tables and draped ceiling"></div><h3>Private Events &amp; <em>Playdates</em></h3><p>Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.</p><a href="private-events.html">Explore private events</a></li>
+    <li class="rise" style="--i:2"><div class="arch"><img loading="lazy" src="assets/work/toddler-a.jpg" alt="Brightly colored wooden building blocks"><img class="second" loading="lazy" src="assets/work/screenshot-2026-11-12-at-25821-pm.png" alt="Colorful paper confetti"></div><h3>Weekly <em>Classes</em></h3><p>Toddler Tuesday open play and Drop-Off &amp; Play Thursday, plus pop-ups from special guest teachers.</p><a href="toddler-classes.html">Explore weekly classes</a></li>
+    <li class="rise" style="--i:0"><div class="arch"><img loading="lazy" src="assets/work/art-b.jpg" alt="Hand squeezing red paint onto a palette"><img class="second" loading="lazy" src="assets/work/art-a.jpg" alt="Handmade colorful mosaic plate"></div><h3>Creative <em>Arts</em></h3><p>Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.</p><a href="art-classes.html">Explore creative arts</a></li>
+    <li class="rise" style="--i:1"><div class="arch"><img loading="lazy" src="assets/work/special-e.jpg" alt="Rock-themed guitar backdrop"><img class="second" loading="lazy" src="assets/work/special-b.jpg" alt="Giant wine glass display with a burgundy and gold balloon garland"></div><h3>Special <em>Events</em></h3><p>Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.</p><a href="special-events.html">Explore special events</a></li>
+    <li class="rise" style="--i:2"><div class="arch"><img loading="lazy" src="assets/work/balloons-a.jpg" alt="Two balloon columns in purple, black and pink"><img class="second" loading="lazy" src="assets/work/balloons-b.jpg" alt="Peach, olive and gold balloon arch in a doorway"></div><h3>GO <em>OLV</em></h3><p>We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.</p><a href="balloons-backdrops.html">Explore GO OLV</a></li>
+  </ul>
   <!-- /cms:what-we-do -->
-  <section class="love" aria-labelledby="love-title">
-    <div class="love-in">
-      <div>
-        <p class="eyebrow">Google reviews</p>
-        <h2 id="love-title">Loved by <em>our village.</em></h2>
-        <div class="score"><b>5.0</b><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg></div><span>31 reviews on Google</span></div>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Our+Little+Village+1732+Victory+Blvd+Staten+Island+NY+10314" target="_blank" rel="noopener">Read the reviews</a>
-      </div>
-      <blockquote class="pull"><p>&ldquo;&hellip;all you do is show up with a cake.&rdquo;</p><cite>Kevin, Google review</cite></blockquote>
-      <div class="loves">
-        <figure><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg></div><blockquote>&ldquo;Our Little Village is truly the BEST place for birthday parties! … If you are looking for a stress-free experience and want everyone - kids and adults - to leave happy, have your child's birthday party at Our Little Village.&rdquo;</blockquote><figcaption>Julie, Google review</figcaption></figure>
-        <figure><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg></div><blockquote>&ldquo;They made everyone feel completely at home and went above and beyond in every possible way. … Jeanine and Angie didn’t miss a beat and handled everything so seamlessly, allowing us to actually enjoy the party stress-free.&rdquo;</blockquote><figcaption>Danielle, Google review</figcaption></figure>
-        <figure><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg></div><blockquote>&ldquo;What an absolute dream. They handled everything with grace and hospitality. All of our friends and family were so impressed. … A one stop shop !!! Amazing, amazing, amazing.&rdquo;</blockquote><figcaption>Anjelica, Google review</figcaption></figure>
-        <figure><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg></div><blockquote>&ldquo;Truly such an amazing party planning experience! Jeanine was so kind and easy to work with! … Literally showed up and everything was beautifully prepared and decorated!&rdquo;</blockquote><figcaption>Angelica, Google review</figcaption></figure>
-        <figure><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg></div><blockquote>&ldquo;The owner, Jeanine, is very caring, creative, and attentive, and made the whole party feel comfortable. … I highly recommend OLV for birthdays, art classes, and everything in-between.&rdquo;</blockquote><figcaption>Allison, Google review</figcaption></figure>
-      </div>
+</section>
+
+<section id="why">
+  <div class="pin">
+    <h2 class="rise">Why families <em>love it</em></h2>
+    <div class="panel">
+      <div class="shots" aria-hidden="true"><img src="assets/slides/playroom.jpg" style="object-position:50% 45%" loading="lazy" alt=""><img src="assets/work/private-b.jpg" style="object-position:50% 60%" loading="lazy" alt=""><img src="assets/slides/arch.jpg" style="object-position:50% 50%" loading="lazy" alt=""><img src="assets/slides/wall.jpg" style="object-position:60% 45%" loading="lazy" alt=""><img src="assets/work/private-a.jpg" style="object-position:50% 60%" loading="lazy" alt=""><img src="assets/work/balloons-f.jpg" style="object-position:50% 40%" loading="lazy" alt=""></div>
+      <div class="dial"><dl class="why">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="49" pathLength="1"/></svg>
+        <div><dt>Play that keeps going</dt><dd>A playroom built for running, climbing and exploring, with black-light play at private parties.</dd></div>
+        <div><dt>The whole place is yours</dt><dd>Private parties get the full venue, just for your group.</dd></div>
+        <div><dt>Decor made for you</dt><dd>Custom backdrops, balloon work and centerpieces designed around your theme.</dd></div>
+        <div><dt>Grown-ups get to relax</dt><dd>Luxury parties include an adult lounge with a fireplace and a fresh coffee bar.</dd></div>
+        <div><dt>Zero stress, zero mess</dt><dd>Skip the setup and the cleanup. We take care of both.</dd></div>
+        <div><dt>We come to you, too</dt><dd>Decor designed, delivered and installed at your home, restaurant or venue.</dd></div>
+      </dl></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="closing"><h2>Let's plan <em>something.</em></h2><div class="cta"><a class="btn main" href="contact.html">Get in touch</a><a class="btn alt" href="https://www.instagram.com/ourlittlevillage.llc/">See more on Instagram</a></div></section>
+<section id="work" aria-labelledby="work-t">
+  <div class="top"><h2 class="rise" id="work-t">Parties we&rsquo;ve <em>dressed</em></h2>
+    <div class="arrows"><button type="button" aria-label="Previous photos">&larr;</button><button type="button" aria-label="Next photos">&rarr;</button></div></div>
+  <div class="rail" tabindex="0" role="group" aria-label="Photos of our work, scroll sideways">
+    <figure><img src="assets/work/parties-c.jpg" loading="lazy" alt="Tea party balloon backdrop with a neon Happy Birthday sign"><figcaption>Tea party birthday</figcaption></figure>
+    <figure><img src="assets/work/balloons-e.jpg" loading="lazy" alt="Magenta balloon garland under purple light"><figcaption>Magenta garland</figcaption></figure>
+    <figure><img src="assets/work/private-c.jpg" loading="lazy" alt="Stacked teacup tower surrounded by pastel balloons"><figcaption>Teacup tower</figcaption></figure>
+    <figure><img src="assets/work/parties-d.jpg" loading="lazy" alt="Red balloon garland over a wall of hearts"><figcaption>Wall of hearts</figcaption></figure>
+    <figure><img src="assets/work/special-c.jpg" loading="lazy" alt="Pumpkin and potion Halloween display"><figcaption>Halloween corner</figcaption></figure>
+    <figure><img src="assets/work/private-e.jpg" loading="lazy" alt="Pastel balloon column with roses and greenery"><figcaption>Pastels and roses</figcaption></figure>
+    <figure><img src="assets/work/parties-a.jpg" loading="lazy" alt="Strawberry birthday centerpiece on a pink table"><figcaption>Strawberry first birthday</figcaption></figure>
+  </div>
+</section>
+
+<section id="reviews" aria-labelledby="love-t">
+  <div class="top"><h2 class="rise" id="love-t">Loved by <em>our village</em></h2>
+    <p class="score rise"><b>5.0</b><span><span class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Our+Little+Village+1732+Victory+Blvd+Staten+Island+NY+10314" target="_blank" rel="noopener">31 reviews on Google</a></span></p></div>
+  <div class="quotes">
+    <figure class="rise" style="--i:0"><blockquote>&ldquo;Our Little Village is truly the BEST place for birthday parties! … If you are looking for a stress-free experience and want everyone - kids and adults - to leave happy, have your child's birthday party at Our Little Village.&rdquo;</blockquote><figcaption>Julie, Google review</figcaption></figure>
+    <figure class="rise" style="--i:1"><blockquote>&ldquo;They made everyone feel completely at home and went above and beyond in every possible way. … Jeanine and Angie didn’t miss a beat and handled everything so seamlessly, allowing us to actually enjoy the party stress-free.&rdquo;</blockquote><figcaption>Danielle, Google review</figcaption></figure>
+    <figure class="rise" style="--i:2"><blockquote>&ldquo;What an absolute dream. They handled everything with grace and hospitality. All of our friends and family were so impressed. … A one stop shop !!! Amazing, amazing, amazing.&rdquo;</blockquote><figcaption>Anjelica, Google review</figcaption></figure>
+    <figure class="rise" style="--i:0"><blockquote>&ldquo;Truly such an amazing party planning experience! Jeanine was so kind and easy to work with! … Literally showed up and everything was beautifully prepared and decorated!&rdquo;</blockquote><figcaption>Angelica, Google review</figcaption></figure>
+    <figure class="rise" style="--i:1"><blockquote>&ldquo;The owner, Jeanine, is very caring, creative, and attentive, and made the whole party feel comfortable. … I highly recommend OLV for birthdays, art classes, and everything in-between.&rdquo;</blockquote><figcaption>Allison, Google review</figcaption></figure>
+  </div>
+</section>
+
+<section class="finale">
+  <h2 class="rise">Let&rsquo;s plan <em>something</em></h2>
+  <p class="rise" style="--i:1">Tell us the date and the dream. We&rsquo;ll take it from there.</p>
+  <div class="row rise" style="--i:2"><a class="btn" href="contact.html">Get in touch</a><a class="btn ghost" href="https://www.instagram.com/ourlittlevillage.llc/" target="_blank" rel="noopener">See more on Instagram</a></div>
+</section>
 </main>
-<footer><div class="wrap"><span>Our Little Village</span><span>1732 Victory Blvd, Staten Island, NY 10314</span><a href="tel:+17188891374">Call 718-889-1374</a><a href="sms:+13473278166">Text 347-327-8166</a><a href="mailto:hello@ourlittlevillage.com">hello@ourlittlevillage.com</a><a href="privacy.html">Privacy Policy</a><span>&copy; 2026 Our Little Village LLC. All rights reserved.</span></div></footer>
-
-<script src="assets/motion.js"></script>
+<footer><b>Our Little Village</b><p>1732 Victory Blvd, Staten Island, NY 10314</p><p><a href="tel:+17188891374">Call 718-889-1374</a><a href="sms:+13473278166">Text 347-327-8166</a><a href="mailto:hello@ourlittlevillage.com">hello@ourlittlevillage.com</a></p><p>&copy; 2026 Our Little Village LLC. All rights reserved. <a href="privacy.html">Privacy Policy</a></p></footer>
 <script>
-(function(){
-  var GATHER_AT = 9.8, NAME_AT = 10.4, SITE_AT = 12.2;   // seconds into the walkthrough
-  var root = document.documentElement, body = document.body;
-  var film = document.getElementById('film');
-  var skip = document.getElementById('skip');
-  var nameEl = document.getElementById('name');
-  var finished = false, nameShown = false, gathered = false;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = $('.hero');
 
-  // Her name, a white copy on top for the shine sweep, and sparkles.
-  function nameSet(cls, badge){
-    var n = 0;
-    return '<div class="' + cls + '">' + badge + '<div>' + 'Our Little Village'.split(' ').map(function(word){
-      return '<b class="' + (cls === 'set' ? 'w' : '') + '">' + word.split('').map(function(ch){ return '<span style="--i:' + (n++) + '">' + ch + '</span>'; }).join('') + '</b>';
-    }).join(' ') + '</div></div>';
-  }
-  var stars = '';
-  for (var s = 0; s < 14; s++) {
-    var ang = s / 14 * Math.PI * 2 + .2, dist = 210 + s * 41 % 110;
-    stars += '<i class="star" style="--k:' + ['#ffffff','#46e8e2','#c68cff','#f6d77f','#ff6fa5'][s % 5] + ';--s:' + (12 + s * 5 % 14) + 'px;--x:' + Math.round(Math.cos(ang) * dist * 1.7) + 'px;--y:' + Math.round(Math.sin(ang) * dist * .8) + 'px;--rot:' + (s * 53 % 180) + 'deg;--w:' + (s * 17 % 90) + 'ms"></i>';
-  }
-  nameEl.innerHTML = '<div class="fx">' + stars + '</div>' +
-    nameSet('set', '<img class="badge" src="assets/logo-badge.png" alt="">') + nameSet('gleam', '<i class="badge"></i>');
+// Opening: once per visit (?intro replays it), about 3 seconds. Any tap, key or scroll goes straight to the site.
+let seen = false; try { seen = sessionStorage.getItem('olv-opening'); sessionStorage.setItem('olv-opening', '1'); } catch (e) {}
+if (!calm && !location.hash && (!seen || location.search === '?intro')) {
+  root.classList.add('opening', 'film');
+  const words = () => root.classList.remove('opening'), skip = () => { words(); root.classList.remove('film'); };
+  setTimeout(words, 2300); setTimeout(skip, 3500);
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
+}
+new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(hero);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rise').forEach(el => io.observe(el));
 
-  var gatherEl = document.getElementById('gather');
-  gatherEl.innerHTML = [
-    ['Parties', '#ff6fa5', '-34vw', '-30svh', 0],
-    ['Balloons', '#f6d77f', '33vw', '-27svh', 40],
-    ['Special Events', '#c68cff', '-31vw', '27svh', 70],
-    ['Classes', '#ff8085', '35vw', '25svh', 25],
-    ['Creative Arts', '#ffd24d', '0vw', '38svh', 55]
-  ].map(function(g){ return '<span style="--c:' + g[1] + ';--x:' + g[2] + ';--y:' + g[3] + ';--w:' + g[4] + 'ms">' + g[0] + '</span>'; }).join('') + '<div class="flash"></div>';
+// The wheel: scrolling through the tall section fills the ring and steps through the six reasons.
+const why = $('#why'), whys = $$('.why div', why), pics = $$('.shots img', why);
+console.assert(whys.length === pics.length, 'one photo per reason');
+if (!calm) { why.classList.add('wheel');
+  const turn = () => { const p = Math.min(1, Math.max(0, -why.getBoundingClientRect().top / (why.offsetHeight - innerHeight))), i = Math.min(whys.length - 1, Math.floor(p * whys.length));
+    why.style.setProperty('--p', 1 - (i + 1) / whys.length);
+    [whys, pics].forEach(set => set.forEach((el, n) => el.classList.toggle('on', n === i))); };
+  addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn(); }
 
-  // Word beats, timed to the scene each one sits on (seconds into the walkthrough).
-  var BEATS = [
-    {at:.3, to:1.9, kind:'welcome'},
-    {at:2.05, to:3.25, word:'Parties', tag:'Luxury & kids’ play packages', c:'#ff6fa5', fx:'confetti', k:['#ff6fa5','#ffd24d','#46e8e2','#ffffff','#c68cff']},
-    {at:3.4, to:4.65, word:'Balloons & Backdrops', tag:'Designed, delivered & installed', c:'#f6d77f', fx:'balloons', k:['#f6d77f','#ffffff','#ff9ec4','#f2e6c9','#46e8e2']},
-    {at:4.8, to:6.05, word:'Special Events', tag:'Ticketed fun all year long', c:'#c68cff', fx:'stars', k:['#c68cff','#46e8e2','#ffffff','#78b2ff','#f6d77f']},
-    {at:6.2, to:7.5, word:'Classes', tag:'Toddler play & drop-off', c:'#ff8085', fx:'confetti', wiggle:true, k:['#ff8085','#78b2ff','#17d8a8','#ffd24d','#ffffff']},
-    {at:7.65, to:8.9, word:'Creative Arts', tag:'Fine art for kids, teens & adults', c:'#ffd24d', fx:'stroke', k:['#ffd24d','#ff6fb5','#46e8e2']},
-    {at:9.0, to:9.8, kind:'place'}
-  ];
-  var beatsEl = document.getElementById('beats');
-  function esc(s){ return s.replace(/&/g, '&amp;'); }
-  function particles(b){
-    var out = '', n = b.fx === 'balloons' ? 7 : 22;
-    for (var j = 0; j < n; j++) {
-      var a = (j / n) * Math.PI * 2 + (j % 3) * .35, d = 150 + (j * 53 % 170), k = b.k[j % b.k.length];
-      if (b.fx === 'balloons') {
-        out += '<i class="balloon" style="--k:' + k + ';--s:' + (26 + j * 7 % 22) + 'px;--x:' + ((j - 3) * 13) + 'vw;--y:-' + (40 + j * 9 % 25) + 'svh;--w:' + (j * 70) + 'ms"></i>';
-      } else {
-        out += '<i class="' + (b.fx === 'stars' ? 'star' : (j % 2 ? 'bit' : '')) + '" style="--k:' + k + ';--s:' + (b.fx === 'stars' ? 14 + j * 7 % 16 : 8 + j * 5 % 9) + 'px;--x:' + Math.round(Math.cos(a) * d * 1.6) + 'px;--y:' + Math.round(Math.sin(a) * d) + 'px;--rot:' + (j * 67 % 360) + 'deg;--w:' + (j * 9 % 80) + 'ms"></i>';
-      }
-    }
-    return '<div class="fx">' + out + '</div>';
-  }
-  beatsEl.innerHTML = BEATS.map(function(b){
-    if (b.kind === 'welcome') return '<div class="beat welcome"><p class="kick">Welcome to the</p><div class="hold"><p class="big sh">village.</p><p class="big">village.</p></div></div>';
-    if (b.kind === 'place') return '<div class="beat welcome place" style="--c:#46e8e2"><p class="kick">All under one roof</p><p class="tag">Staten Island, NY</p></div>';
-    var i = 0;
-    var word = b.word.split(' ').map(function(w){
-      return '<b>' + w.split('').map(function(ch){ return '<span style="--i:' + (i++) + ';--r:' + ((i % 2 ? -1 : 1) * (6 + i * 7 % 10)) + 'deg">' + esc(ch) + '</span>'; }).join('') + '</b>';
-    }).join(' ');
-    return '<div class="beat' + (b.wiggle ? ' wiggle' : '') + '" style="--c:' + b.c + '">' + (b.fx === 'stroke' ? '' : particles(b)) +
-      '<p class="word">' + word + '</p>' +
-      (b.fx === 'stroke' ? '<svg class="stroke" viewBox="0 0 400 40" aria-hidden="true"><path d="M10 26C90 8 170 36 250 18S370 12 390 22"/></svg>' : '') +
-      '<p class="tag">' + esc(b.tag) + '</p></div>';
-  }).join('');
-  [].forEach.call(beatsEl.children, function(el, j){ BEATS[j].el = el; });
-  function beatsAt(t){
-    beatsEl.classList.toggle('live', t >= .15 && t < NAME_AT);
-    BEATS.forEach(function(b){
-      var s = t < b.at ? '' : t < b.to ? 'on' : 'gone';
-      if (s === b.s) return;
-      b.el.classList.toggle('skipped', s === 'gone' && b.s !== 'on');   // jumped past it (seek or stall): don't play its exit
-      b.s = s;
-      b.el.classList.toggle('on', s === 'on');
-      b.el.classList.toggle('gone', s === 'gone');
-    });
-  }
-
-  // After the walkthrough, her sharpest media rotates behind the headline so nothing sits as a frozen video frame.
-  var SLIDES = [
-    ['arch.jpg', 'Peach, olive and gold balloon arch', 50],
-    ['wall.jpg', 'White balloon wall with a sequin backdrop', 44.6, 'phone'],
-    ['columns.jpg', 'Two balloon columns in purple, black and pink', 50],
-    ['wine.jpg', 'Giant wine glass display with a burgundy and gold balloon garland', 40]
-  ].filter(function(s){ return s[3] !== 'phone' || window.matchMedia('(max-width:899px)').matches; });
-  function startSlides(){
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var first = document.querySelector('.media .slide'), list = [first], at = 0;
-    SLIDES.slice().reverse().forEach(function(s){
-      var im = new Image();
-      im.className = 'slide'; im.alt = s[1]; im.style.setProperty('--pos', s[2] + '%');
-      im.src = 'assets/slides/' + s[0];
-      first.insertAdjacentElement('afterend', im);
-      list.splice(1, 0, im);
-    });
-    setInterval(function(){
-      if (root.classList.contains('motion-paused')) return;
-      var cur = list[at], next = list[(at + 1) % list.length];
-      if (!next.complete || !next.naturalWidth) return;
-      cur.classList.remove('on'); cur.classList.add('out');
-      next.classList.remove('out'); next.classList.add('on');
-      setTimeout(function(){ cur.classList.remove('out'); }, 1700);
-      at = (at + 1) % list.length;
-    }, 5200);
-  }
-
-  function seen(){ try { return sessionStorage.getItem('olv-intro') === '1'; } catch (e) { return false; } }
-  function remember(){ try { sessionStorage.setItem('olv-intro', '1'); } catch (e) {} }
-
-  function showSite(instant){
-    if (finished) return;
-    finished = true;
-    remember();
-    if (instant) root.classList.add('instant');
-    root.classList.add('stage-site');
-    body.classList.remove('playing');
-    startSlides();
-    if (instant) { film.remove(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('instant'); }); }); }
-  }
-
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var replay = /[?&]intro\b/.test(location.search);
-  if (reduced || root.classList.contains('motion-paused') || (seen() && !replay)) { showSite(true); return; }
-
-  film.addEventListener('timeupdate', tick);
-  function tick(){
-    if (!finished) beatsAt(film.currentTime);
-    if (!gathered && film.currentTime >= GATHER_AT) { gathered = true; root.classList.add('stage-gather'); }
-    if (!nameShown && film.currentTime >= NAME_AT) { nameShown = true; root.classList.add('stage-name'); }
-    if (film.currentTime >= SITE_AT) showSite(false);
-  }
-  (function loop(){ if (finished) return; tick(); requestAnimationFrame(loop); })();
-
-  film.addEventListener('ended', function(){ showSite(false); });
-  film.addEventListener('error', function(){ showSite(true); });
-  skip.addEventListener('click', function(){ film.pause(); showSite(true); });
-  document.querySelector('.skip-link').addEventListener('click', function(){ if (!finished) { film.pause(); showSite(true); } });
-
-  film.src = window.matchMedia('(min-width:900px)').matches ? 'assets/hero-wide.mp4' : 'assets/hero.mp4';
-  var started = film.play();
-  if (started && started.catch) started.catch(function(){ showSite(true); });
-})();
-</script>
-<script>
-(function(){
-  var chapters = [].slice.call(document.querySelectorAll('.ch'));
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var STARS = [[50,3],[93,30],[80,86],[18,83],[6,36]];
-  // left %, top %, size px, scroll speed, bob delay, hide on phones
-  var SPOTS = [[-3,12,150,-120,0,1],[91,12,190,90,-2.1],[43,76,105,-70,-3.4,1],[94,74,125,130,-1.2],[2,79,90,70,-4.2,1]];
-  var PANELS = {
-    parties: {word:'Celebrate', colors:['#ffb3cd','#ffffff','#ff5c97','#ffd27a']},
-    'private': {word:'Together', colors:['#e8417f','#ffffff','#f58fb4','#d9b24c']},
-    toddler: {word:'Play', colors:['#ff5a5f','#2f7bff','#17b897','#ffffff']},
-    art: {word:'Create', colors:['#ffd24d','#ff6fb5','#46e8e2','#ffffff']},
-    special: {word:'Gather', colors:['#c68cff','#46e8e2','#d9b24c','#78b2ff']},
-    balloons: {word:'Balloons', colors:['#ffffff','#f2e6c9','#034a46','#d9b24c']}
-  };
-
-  chapters.forEach(function(ch, n){
-    var media = ch.querySelector('.ch-media');
-    var svg = '<svg class="orbit" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width=".35"/><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width=".2" stroke-dasharray="1 2.4"/>' +
-      STARS.map(function(s){ return '<path transform="translate(' + s[0] + ' ' + s[1] + ')" d="M0-2.6.7-.7 2.6 0 .7.7 0 2.6-.7.7-2.6 0-.7-.7Z" fill="currentColor"/>'; }).join('') + '</svg>';
-    media.insertAdjacentHTML('afterbegin', svg);
-    var clip = ch.getAttribute('data-clip'), arch = ch.querySelector('.arch');
-
-    var look = PANELS[clip];
-    var decor = '<div class="ghost" aria-hidden="true">' + look.word + '</div>';
-    SPOTS.forEach(function(b, k){
-      var c = look.colors[k % look.colors.length], gid = 'bal' + n + k;
-      decor += '<div class="bal' + (b[5] ? ' extra' : '') + '" aria-hidden="true" style="--x:' + b[0] + ';--y:' + b[1] + ';--s:' + b[2] + ';--v:' + b[3] + ';--d:' + b[4] + 's">' +
-        '<svg viewBox="0 0 100 150"><defs><radialGradient id="' + gid + '" cx=".36" cy=".3" r=".82"><stop offset="0" style="stop-color:color-mix(in srgb,' + c + ' 35%,#fff)"/><stop offset=".38" style="stop-color:' + c + '"/><stop offset="1" style="stop-color:color-mix(in srgb,' + c + ' 68%,#000)"/></radialGradient></defs>' +
-        '<path d="M50 118c-2 12 6 16 2 30" fill="none" stroke="' + c + '" stroke-opacity=".6" stroke-width="1.2"/><path d="M44 121h12l-4-7h-4Z" fill="' + c + '"/>' +
-        '<ellipse cx="50" cy="58" rx="46" ry="57" fill="url(#' + gid + ')"/><ellipse cx="33" cy="33" rx="9" ry="15" transform="rotate(24 33 33)" fill="#fff" opacity=".55"/></svg></div>';
-    });
-    ch.insertAdjacentHTML('afterbegin', decor);
-    var v = document.createElement('video');
-    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    v.poster = 'assets/work/' + clip + '.jpg';
-    v.dataset.src = 'assets/work/' + clip + '.mp4';
-    arch.appendChild(v);
-  });
-
-  var love = document.querySelector('.love');
-  (function(){
-    var colors = ['#ffffff', '#d81b66', '#ffd24d', '#7445ea'];
-    var spots = [[-3,12,140,-110,-1,1],[92,12,165,90,-2.4],[94,70,110,110,-.6,1],[-2,76,95,80,-3.2,1]];
-    var html = '<div class="ghost" aria-hidden="true">Loved</div>';
-    spots.forEach(function(b, k){
-      var c = colors[k], id = 'lv' + k;
-      html += '<div class="bal' + (b[5] ? ' extra' : '') + '" aria-hidden="true" style="--x:' + b[0] + ';--y:' + b[1] + ';--s:' + b[2] + ';--v:' + b[3] + ';--d:' + b[4] + 's">' +
-        '<svg viewBox="0 0 100 150"><defs><radialGradient id="' + id + '" cx=".36" cy=".3" r=".82"><stop offset="0" style="stop-color:color-mix(in srgb,' + c + ' 35%,#fff)"/><stop offset=".38" style="stop-color:' + c + '"/><stop offset="1" style="stop-color:color-mix(in srgb,' + c + ' 68%,#000)"/></radialGradient></defs>' +
-        '<path d="M50 118c-2 12 6 16 2 30" fill="none" stroke="' + c + '" stroke-opacity=".6" stroke-width="1.2"/><path d="M44 121h12l-4-7h-4Z" fill="' + c + '"/>' +
-        '<ellipse cx="50" cy="58" rx="46" ry="57" fill="url(#' + id + ')"/><ellipse cx="33" cy="33" rx="9" ry="15" transform="rotate(24 33 33)" fill="#fff" opacity=".55"/></svg></div>';
-    });
-    love.insertAdjacentHTML('afterbegin', html);
-  })();
-
-  var breaths = [];
-  (function(){
-    var edges = ['#0e0b22','#a30f4a','#ffc9dc','#ffbe1f','#4d23b8','#100c28','#056661','#ffae96','#0e0b22'];
-    var marks = ['#ffffff','#ffffff','#a30f4a','#ffffff','#46e8e2','#46e8e2','#ffffff','#ffffff'];
-    var keys = ['parties','private','toddler','art','special','balloons'];
-    var layouts = [
-      [[7,14,120,-190,-1],[80,40,150,210,-2.6],[24,58,78,120,-3.7,1]],
-      [[78,10,130,-200,-.5],[6,44,145,190,-3.1],[64,60,76,130,-1.9,1]]
-    ];
-    var anchors = chapters.concat(love);
-    function balloon(c, id, b){
-      return '<div class="bal' + (b[5] ? ' extra' : '') + '" style="--x:' + b[0] + ';--y:' + b[1] + ';--s:' + b[2] + ';--v:' + b[3] + ';--d:' + b[4] + 's">' +
-        '<svg viewBox="0 0 100 150"><defs><radialGradient id="' + id + '" cx=".36" cy=".3" r=".82"><stop offset="0" style="stop-color:color-mix(in srgb,' + c + ' 35%,#fff)"/><stop offset=".38" style="stop-color:' + c + '"/><stop offset="1" style="stop-color:color-mix(in srgb,' + c + ' 68%,#000)"/></radialGradient></defs>' +
-        '<path d="M50 118c-2 12 6 16 2 30" fill="none" stroke="' + c + '" stroke-opacity=".6" stroke-width="1.2"/><path d="M44 121h12l-4-7h-4Z" fill="' + c + '"/>' +
-        '<ellipse cx="50" cy="58" rx="46" ry="57" fill="url(#' + id + ')"/><ellipse cx="33" cy="33" rx="9" ry="15" transform="rotate(24 33 33)" fill="#fff" opacity=".55"/></svg></div>';
-    }
-    for (var i = 0; i < 8; i++) {
-      var d = document.createElement('div');
-      d.className = 'breath';
-      d.setAttribute('aria-hidden', 'true');
-      d.style.setProperty('--a', edges[i]);
-      d.style.setProperty('--b', edges[i + 1]);
-      d.style.setProperty('--o', marks[i]);
-      var colors = i < 6 ? PANELS[keys[i]].colors : (i === 6 ? ['#ffffff', '#d81b66', '#ffd24d'] : ['#c68cff', '#46e8e2', '#ff5c97']);
-      var html = '<div class="mark"><svg viewBox="-13 -13 26 26"><path d="M0-13 3.500-3.500 13 0 3.500 3.500 0 13-3.500 3.500-13 0-3.500-3.500Z"/></svg></div>';
-      layouts[i % 2].forEach(function(b, k){ html += balloon(colors[k % colors.length], 'br' + i + k, b); });
-      d.innerHTML = html;
-      if (i < 7) anchors[i].insertAdjacentElement('beforebegin', d);
-      else love.insertAdjacentElement('afterend', d);
-      breaths.push(d);
-    }
-  })();
-
-  if (!('IntersectionObserver' in window)) {
-    love.classList.add('in');
-    chapters.forEach(function(c){ c.classList.add('in'); });
-  } else {
-    var reveal = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } });
-    }, { threshold: .22 });
-    var player = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var v = e.target.querySelector('video');
-        if (!v || reduced) return;
-        if (e.isIntersecting) {
-          if (!v.getAttribute('src')) v.src = v.dataset.src;
-          var p = v.play(); if (p && p.catch) p.catch(function(){});
-        } else { v.pause(); }
-      });
-    }, { rootMargin: '160px 0px' });
-    chapters.forEach(function(c){ reveal.observe(c); player.observe(c); });
-    reveal.observe(love);
-  }
-
-  if (reduced) return;
-  var queued = false;
-  function update(){
-    queued = false;
-    var vh = window.innerHeight;
-    chapters.concat(love, breaths).forEach(function(c){
-      var r = c.getBoundingClientRect();
-      if (r.bottom < -vh * .3 || r.top > vh * 1.3) return;
-      var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-      c.style.setProperty('--p', p.toFixed(3));
-      c.style.setProperty('--q', Math.max(0, 1 - Math.abs(p) * 1.5).toFixed(3));
-    });
-  }
-  function ask(){ if (!queued) { queued = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', ask, { passive: true });
-  window.addEventListener('resize', ask);
-  update();
-})();
-</script>
-<script>
-// Scroll polish: letter pops, bursts and count-ups. Skipped entirely for reduced motion, so nothing is ever hidden.
-(function(){
-  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) return;
-  var root = document.documentElement;
-  root.classList.add('js-pop');
-
-  function letters(el, d0){
-    var i = 0;
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    (function walk(node){
-      [].slice.call(node.childNodes).forEach(function(c){
-        if (c.nodeType === 1) { if (!c.hasAttribute('data-whole')) walk(c); return; }
-        if (c.nodeType !== 3) return;
-        var frag = document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(function(part){
-          if (!part) return;
-          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(' '));
-          var w = document.createElement('span');
-          w.className = 'lw'; w.setAttribute('aria-hidden', 'true');
-          part.split('').forEach(function(ch){
-            var s = document.createElement('span');
-            s.className = 'lp'; s.textContent = ch;
-            s.style.setProperty('--i', i);
-            s.style.setProperty('--r', ((i % 2 ? -1 : 1) * (6 + i * 7 % 10)) + 'deg');
-            i++; w.appendChild(s);
-          });
-          frag.appendChild(w);
-        });
-        c.parentNode.replaceChild(frag, c);
-      });
-    })(el);
-    el.style.setProperty('--d0', d0);
-  }
-
-  // kind: confetti | stars | balloons
-  function burst(cols, kind, x){
-    var out = '', n = kind === 'balloons' ? 6 : 20;
-    for (var j = 0; j < n; j++) {
-      var a = j / n * Math.PI * 2 + (j % 3) * .35, d = 120 + j * 47 % 140, k = cols[j % cols.length];
-      if (kind === 'balloons') out += '<i class="balloon" style="--k:' + k + ';--s:' + (22 + j * 7 % 18) + 'px;--x:' + ((j - 2.5) * 46) + 'px;--y:-' + (160 + j * 37 % 120) + 'px;--w:' + (j * 110) + 'ms"></i>';
-      else out += '<i class="' + (kind === 'stars' ? 'star' : (j % 2 ? 'bit' : '')) + '" style="--k:' + k + ';--s:' + (kind === 'stars' ? 13 + j * 7 % 14 : 8 + j * 5 % 8) + 'px;--x:' + Math.round(Math.cos(a) * d * 1.5) + 'px;--y:' + Math.round(Math.sin(a) * d * .8) + 'px;--rot:' + (j * 67 % 360) + 'deg;--w:' + (j * 9 % 80) + 'ms"></i>';
-    }
-    return '<span class="pfx" aria-hidden="true"' + (x ? ' style="--fx-x:' + x + '"' : '') + '>' + out + '</span>';
-  }
-
-  var FX = {
-    parties:  ['confetti', ['#ffffff', '#ffd24d', '#ffb3cd', '#46e8e2']],
-    'private':['stars',    ['#c2185b', '#d9b24c', '#8b46e8', '#ffffff']],
-    toddler:  ['confetti', ['#2750cf', '#e8413f', '#0ea883', '#ffffff']],
-    art:      ['stars',    ['#ffdc66', '#ff6fb5', '#46e8e2', '#ffffff']],
-    special:  ['stars',    ['#46e8e2', '#ffffff', '#f6d77f', '#c68cff']],
-    balloons: ['balloons', ['#fff0c4', '#ffffff', '#f6d77f', '#ff9ec4', '#46e8e2']]
-  };
-
-  var watch = [];
-  [].forEach.call(document.querySelectorAll('.ch'), function(ch){
-    var h = ch.querySelector('h3'), fx = FX[ch.getAttribute('data-clip')];
-    letters(h, '.15s');
-    h.insertAdjacentHTML('beforeend', burst(fx[1], fx[0], fx[0] === 'balloons' ? '88%' : ''));
-    if (ch.getAttribute('data-clip') === 'art') h.querySelector('em').insertAdjacentHTML('beforeend', '<svg class="brush" viewBox="0 0 400 40" aria-hidden="true"><path d="M10 26C90 8 170 36 250 18S370 12 390 22"/></svg>');
-  });
-
-  var offer = document.querySelector('.offer-head');
-  offer.querySelector('em').setAttribute('data-whole', '');
-  letters(offer.querySelector('h2'), '0s');
-  offer.querySelector('h2').insertAdjacentHTML('beforeend', burst(['#46e8e2', '#78b2ff', '#c68cff', '#ff5c97', '#ffd24d'], 'confetti', '50%'));
-  watch.push(offer);
-
-  var closing = document.querySelector('.closing');
-  closing.querySelector('em').setAttribute('data-whole', '');
-  letters(closing.querySelector('h2'), '0s');
-  closing.querySelector('h2').insertAdjacentHTML('beforeend', burst(['#46e8e2', '#78b2ff', '#c68cff', '#ff5c97', '#ffd24d', '#ffffff'], 'confetti', '50%'));
-  watch.push(closing);
-
-  letters(document.querySelector('.love h2'), '.15s');
-  var pull = document.querySelector('.pull p'), wi = 0;
-  pull.setAttribute('aria-label', pull.textContent);
-  pull.innerHTML = pull.textContent.split(' ').map(function(w){ return '<span class="pw" aria-hidden="true" style="--i:' + (wi++) + '">' + w + '</span>'; }).join(' ');
-
-  var score = document.querySelector('.score');
-  watch.push(score);
-  [].forEach.call(document.querySelectorAll('.loves figure'), function(f, k){
-    f.style.setProperty('--k', k % 3);
-    [].forEach.call(f.querySelectorAll('.stars svg'), function(s, n){ s.style.setProperty('--n', n); });
-    watch.push(f);
-  });
-
-  function count(el, to, decimals, ms){
-    var t0 = null;
-    (function step(t){
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * e).toFixed(decimals);
-      if (p < 1) requestAnimationFrame(step);
-    })(performance.now());
-  }
-
-  var seen = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      var el = e.target;
-      seen.unobserve(el);
-      if (el === offer || el === closing) { el.classList.add('in'); return; }
-      el.classList.add('go');
-      if (el === score) {
-        var b = score.querySelector('b'), sp = score.querySelector('span'), m = sp.textContent.match(/^(\d+)(.*)$/);
-        count(b, 5, 1, 1100);
-        if (m) { sp.innerHTML = '<span class="cnt">0</span>' + m[2]; count(sp.firstChild, +m[1], 0, 1400); }
-      }
-    });
-  }, { threshold: .3 });
-  watch.forEach(function(el){ seen.observe(el); });
-})();
+const rail = $('.rail');
+$$('.arrows button').forEach((b, i) => b.addEventListener('click', () => rail.scrollBy({ left: (i ? 1 : -1) * ($('figure', rail).offsetWidth + 24), behavior: calm ? 'auto' : 'smooth' })));
+const menu = $('.menu');
+addEventListener('click', e => menu.contains(e.target) || (menu.open = false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
 </script>
 </body>
 </html>
