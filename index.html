@@ -133,6 +133,14 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .rail { display:flex; gap:clamp(12px,1.8vw,26px); overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--side); padding:clamp(30px,4vw,54px) var(--side) 6px; scrollbar-width:none; }
 .rail::-webkit-scrollbar { display:none; }
 .rail figure { flex:0 0 min(76vw,410px); scroll-snap-align:start; }
+/* nudge: the cards slide over and back twice when the row first shows, and a hint sits under it until the first sideways scroll */
+.rail.peek figure { animation:peek 1.3s cubic-bezier(.45,0,.3,1) .4s 2; }
+@keyframes peek { 45% { translate:-90px 0; } }
+.hint { margin-top:1.6rem; text-align:center; color:var(--soft); transition:opacity .6s; }
+.hint span { display:inline-block; margin-left:.4em; }
+.peek + .hint span { animation:point 1.4s ease-in-out 3; }
+@keyframes point { 50% { transform:translateX(10px); } }
+.moved .hint { opacity:0; }
 .rail img { height:auto; aspect-ratio:4/5; border-radius:14px; }
 .rail figcaption { margin-top:.8rem; font:300 1.55rem/1.15 var(--serif); }
 
@@ -245,6 +253,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
     <figure><img src="assets/work/hd-teacups.jpg" loading="lazy" alt="Stacked teacup tower with pastel balloons and flowers"><figcaption>Teacup tower</figcaption></figure>
     <figure><img src="assets/work/hd-mermaid-five.jpg" loading="lazy" alt="Mermaid number five centerpiece with seashells"><figcaption>Mermaid number five</figcaption></figure>
   </div>
+  <p class="hint" aria-hidden="true">Swipe for more <span>&rarr;</span></p>
 </section>
 
 <section id="reviews" aria-labelledby="love-t">
@@ -292,6 +301,8 @@ if (!calm) { why.classList.add('wheel');
   addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn(); }
 
 const rail = $('.rail');
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { rail.classList.add('peek'); o.disconnect(); } }, { threshold: .5 }).observe(rail);
+rail.addEventListener('scroll', () => $('#work').classList.add('moved'), { once: true });
 $$('.arrows button').forEach((b, i) => b.addEventListener('click', () => rail.scrollBy({ left: (i ? 1 : -1) * ($('figure', rail).offsetWidth + 24), behavior: calm ? 'auto' : 'smooth' })));
 // Closing: on a mouse, the round button leans toward the pointer.
 const fin = $('.finale'), mag = $('.magnet'), magIn = $('span', mag);
