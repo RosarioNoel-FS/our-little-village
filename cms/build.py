@@ -6,7 +6,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXT = "sms:+13473278166"
 CALL = "tel:+17188891374"
 INSTA = "https://www.instagram.com/ourlittlevillage.llc/"
-FONTS = "https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap"
 NAV = [("parties.html", "Parties"), ("private-events.html", "Private Events"), ("toddler-classes.html", "Classes"),
        ("art-classes.html", "Creative Arts"), ("special-events.html", "Special Events"), ("balloons-backdrops.html", "GO OLV"), ("contact.html", "Contact")]
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=1732+Victory+Blvd+Staten+Island+NY+10314"
@@ -15,11 +15,11 @@ ICONS = {"text": '<path d="M12 18h76a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H40L22 92V76H
          "call": '<path d="M30 10 16 16C12 48 52 88 84 84l6-14-22-10-8 9c-10-5-20-15-25-25l9-8Z"/>',
          "mail": '<rect x="8" y="22" width="84" height="58" rx="7"/><path d="m10 28 40 30 40-30"/>'}
 # label, main line, call to action, link, background, text color, classes, icon, photos
-TILES = [("Text", "347-327-8166", "Send us a text", TEXT, "#ffbe1f", "#2a1a05", "s3", "text", []),
-         ("Call", "718-889-1374", "Give us a call", CALL, "#a80f4c", "#fff", "s3", "call", []),
-         ("Email", "hello@ourlittlevillage.com", "Write to us", "mailto:hello@ourlittlevillage.com", "#5228c4", "#fff", "mail s2", "mail", []),
-         ("Instagram", "@ourlittlevillage.llc", "See our latest work", INSTA, "#ffc9dc", "#3f0f2c", "s4 has-fan", "", ["hd-columns", "hd-berry-table", "hd-teacups"]),
-         ("Classes", "Ask about toddler or art classes", "Text us to sign up", TEXT, "#ffe9a8", "#053f3c", "s6 has-fan", "", ["hd-palette", "hd-shapes", "hd-red-paint"])]
+TILES = [("Text", "347-327-8166", "Send us a text", TEXT, "#4fd2f7", "#08080b", "s3", "text", []),
+         ("Call", "718-889-1374", "Give us a call", CALL, "#74a0ff", "#08080b", "s3", "call", []),
+         ("Email", "hello@ourlittlevillage.com", "Write to us", "mailto:hello@ourlittlevillage.com", "#a987ff", "#08080b", "mail s2", "mail", []),
+         ("Instagram", "@ourlittlevillage.llc", "See our latest work", INSTA, "#f07cf0", "#08080b", "s4 has-fan", "", ["hd-columns", "hd-berry-table", "hd-teacups"]),
+         ("Classes", "Ask about toddler or art classes", "Text us to sign up", TEXT, "#1c1c26", "#fff", "s6 has-fan", "", ["hd-palette", "hd-shapes", "hd-red-paint"])]
 
 # Page order (also the "Next:" chain) and each page's locked color theme / video. Not editable in the CMS.
 ORDER = [("parties.html", "parties"), ("private-events.html", "private"), ("toddler-classes.html", "toddler"),
@@ -61,7 +61,7 @@ def share(file, title, desc, card):
     return f"""<link rel="canonical" href="{url}">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0e0b22">
+<meta name="theme-color" content="#08080b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Little Village">
 <meta property="og:title" content="{e(title)}">
@@ -186,7 +186,6 @@ def page(p, nxt):
 {nav(p['file'])}
 <section class="phero" id="content" tabindex="-1">
   <div class="fx">
-    <p class="crumb"><a href="index.html">Our Little Village</a></p>
     <h1>{p['h1']}</h1>
     <p class="lede">{e(p['lede'])}</p>
     <div class="cta">{cta}</div>
@@ -244,7 +243,6 @@ def contact_page():
 {nav('contact.html')}
 <section class="phero" id="content" tabindex="-1">
   <div class="fx">
-    <p class="crumb"><a href="index.html">Our Little Village</a></p>
     <h1>Let's <em>talk.</em></h1>
     <p class="lede">We'd love to help you plan your next special event or sign your little one up for a class.</p>
     <div class="cta"><a class="btn main" href="#ways">Reach out</a><a class="btn alt" href="#visit">Come visit</a></div>
@@ -299,7 +297,6 @@ def privacy_page():
 {nav('privacy.html')}
 <section class="phero plain">
   <div class="fx">
-    <p class="crumb"><a href="index.html">Our Little Village</a></p>
     <h1>Privacy <em>policy.</em></h1>
     <p class="lede">What happens with your information when you visit this website.</p>
   </div>
