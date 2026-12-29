@@ -73,8 +73,8 @@ header .btn:hover, .past header .btn:hover { background:var(--gold); border-colo
 h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .hero em, .finale em { color:var(--gold); white-space:nowrap; }
 .hero .lede, .finale p { color:rgba(255,255,255,.88); }
-.hero .btn:not(:hover), .finale .btn:not(:hover) { background:#fff; border-color:#fff; color:var(--plum); }
-.hero .btn.ghost:not(:hover), .finale .btn.ghost:not(:hover) { background:none; border-color:rgba(255,255,255,.7); color:#fff; }
+.hero .btn:not(:hover) { background:#fff; border-color:#fff; color:var(--plum); }
+.hero .btn.ghost:not(:hover) { background:none; border-color:rgba(255,255,255,.7); color:#fff; }
 .welcome { display:none; }
 .opening header { opacity:0; }
 .opening .copy > * { opacity:0; transform:translateY(26px); }
@@ -93,9 +93,9 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 /* what we do */
 .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(34px,4.4vw,64px) clamp(16px,2.6vw,38px); margin-top:clamp(34px,4.4vw,60px); padding:clamp(22px,3.6vw,56px); background:var(--lilac); border-radius:clamp(26px,3vw,44px); list-style:none; }
 .cards li { position:relative; display:flex; flex-direction:column; align-items:flex-start; }
-.arch { position:relative; width:100%; aspect-ratio:4/5; border-radius:999px 999px 0 0; overflow:hidden; background:#d8c8e0; }
-.arch img { position:absolute; inset:0; transition:opacity .7s, transform 1.4s var(--ease); }
-.arch .second { opacity:0; }
+.photo { position:relative; width:100%; aspect-ratio:4/5; border-radius:22px; overflow:hidden; background:#d8c8e0; }
+.photo img { position:absolute; inset:0; transition:opacity .7s, transform 1.4s var(--ease); }
+.photo .second { opacity:0; }
 .cards h3 { font-size:clamp(1.6rem,2.3vw,2.1rem); margin-top:1.2rem; }
 .cards p { margin:.5rem 0 .9rem; color:var(--soft); }
 .cards a { margin-top:auto; font-weight:500; text-underline-offset:.35em; text-decoration-color:var(--gold); text-decoration-thickness:2px; }
@@ -147,10 +147,16 @@ h1 { font-size:clamp(2.9rem,7.4vw,6.4rem); max-width:12em; }
 .quotes figure:nth-child(-n+2) blockquote { font-size:clamp(1.35rem,2vw,1.85rem); line-height:1.32; }
 .quotes figcaption { margin-top:auto; color:var(--soft); }
 
-.finale { min-height:min(88svh,800px); display:grid; place-content:center; justify-items:center; text-align:center; background:var(--plum); color:#fff; }
+.finale { min-height:min(88svh,800px); display:grid; place-content:center; justify-items:center; text-align:center; background:var(--plum); color:#fff; overflow:hidden; }
 .finale h2 { font-size:clamp(3.2rem,9vw,8rem); }
 .finale p { margin-top:1.6rem; font-size:1.15rem; }
-.finale .row { justify-content:center; }
+.magnet { position:relative; display:grid; place-items:center; width:clamp(8.5rem,13vw,11rem); aspect-ratio:1; border-radius:50%; background:var(--gold); color:var(--plum); text-decoration:none; box-shadow:0 20px 50px rgba(220,181,98,.3); transition:transform .35s cubic-bezier(.22,1,.36,1), background-color .3s; }
+.finale p:last-child { margin-top:3.2rem; }
+.magnet::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--gold); opacity:0; pointer-events:none; }
+.in .magnet::after { animation:ring 2.4s ease-out 1.2s 2; }
+@keyframes ring { 0% { opacity:.8; transform:scale(1); } 70%,100% { opacity:0; transform:scale(1.5); } }
+.magnet span { font:500 clamp(1.05rem,1.5vw,1.25rem)/1.2 var(--sans); transition:transform .35s cubic-bezier(.22,1,.36,1); }
+.magnet:hover, .magnet:focus-visible { background:#fff; }
 .finale :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color:var(--gold); }
 footer { padding:44px var(--side) 40px; text-align:center; background:var(--plum); color:rgba(255,255,255,.82); border-top:1px solid rgba(255,255,255,.16); }
 footer b { font:300 1.7rem var(--serif); color:#fff; }
@@ -170,7 +176,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   .wheel .why div::before { font-size:2.4rem; }
 }
 @media (max-width:480px) { header .btn { display:none; } .logo { font-size:1.2rem; } }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; animation:none !important; } .js .rise { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } .js .rise { opacity:1; transform:none; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -199,12 +205,12 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   <h2 class="rise">What <em>we do</em></h2>
   <p class="lede rise" style="--i:1">From kids&#x27; parties to every other kind of celebration, here&#x27;s how we can help.</p>
   <ul class="cards">
-    <li class="rise" style="--i:0"><div class="arch"><img loading="lazy" src="assets/work/parties-a.jpg" alt="Strawberry-themed birthday centerpiece on a pink table"><img class="second" loading="lazy" src="assets/work/parties-b.jpg" alt="Teacup tower centerpiece with spring flowers"></div><h3>Birthday <em>Parties</em></h3><p>Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.</p><a href="parties.html">Explore parties</a></li>
-    <li class="rise" style="--i:1"><div class="arch"><img loading="lazy" src="assets/work/private-a.jpg" alt="Tea party table setting with roses and a sprinkled donut"><img class="second" loading="lazy" src="assets/work/private-b.jpg" alt="Event room with pink dressed tables and draped ceiling"></div><h3>Private Events &amp; <em>Playdates</em></h3><p>Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.</p><a href="private-events.html">Explore private events</a></li>
-    <li class="rise" style="--i:2"><div class="arch"><img loading="lazy" src="assets/work/toddler-a.jpg" alt="Brightly colored wooden building blocks"><img class="second" loading="lazy" src="assets/work/screenshot-2026-11-12-at-25821-pm.png" alt="Colorful paper confetti"></div><h3>Weekly <em>Classes</em></h3><p>Toddler Tuesday open play and Drop-Off &amp; Play Thursday, plus pop-ups from special guest teachers.</p><a href="toddler-classes.html">Explore weekly classes</a></li>
-    <li class="rise" style="--i:0"><div class="arch"><img loading="lazy" src="assets/work/art-b.jpg" alt="Hand squeezing red paint onto a palette"><img class="second" loading="lazy" src="assets/work/art-a.jpg" alt="Handmade colorful mosaic plate"></div><h3>Creative <em>Arts</em></h3><p>Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.</p><a href="art-classes.html">Explore creative arts</a></li>
-    <li class="rise" style="--i:1"><div class="arch"><img loading="lazy" src="assets/work/special-e.jpg" alt="Rock-themed guitar backdrop"><img class="second" loading="lazy" src="assets/work/special-b.jpg" alt="Giant wine glass display with a burgundy and gold balloon garland"></div><h3>Special <em>Events</em></h3><p>Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.</p><a href="special-events.html">Explore special events</a></li>
-    <li class="rise" style="--i:2"><div class="arch"><img loading="lazy" src="assets/work/balloons-a.jpg" alt="Two balloon columns in purple, black and pink"><img class="second" loading="lazy" src="assets/work/balloons-b.jpg" alt="Peach, olive and gold balloon arch in a doorway"></div><h3>GO <em>OLV</em></h3><p>We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.</p><a href="balloons-backdrops.html">Explore GO OLV</a></li>
+    <li class="rise" style="--i:0"><div class="photo"><img loading="lazy" src="assets/work/hd-berry-arch.jpg" alt="Strawberry first birthday backdrop under a pink balloon garland"><img class="second" loading="lazy" src="assets/work/hd-berry-table.jpg" alt="Strawberry birthday centerpiece on a pink table"></div><h3>Birthday <em>Parties</em></h3><p>Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.</p><a href="parties.html">Explore parties</a></li>
+    <li class="rise" style="--i:1"><div class="photo"><img loading="lazy" src="assets/work/hd-tea-table.jpg" alt="Tea party table with a teacup centerpiece and cupcakes"><img class="second" loading="lazy" src="assets/work/hd-pearl-arch.jpg" alt="Black arch with pearls, pink roses and a satin bow"></div><h3>Private Events &amp; <em>Playdates</em></h3><p>Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.</p><a href="private-events.html">Explore private events</a></li>
+    <li class="rise" style="--i:2"><div class="photo"><img loading="lazy" src="assets/work/hd-shapes.jpg" alt="Colorful craft sticks and shape cards on a class table"><img class="second" loading="lazy" src="assets/work/hd-playroom.jpg" alt="The playroom with a painted sky, playhouse and green turf"></div><h3>Weekly <em>Classes</em></h3><p>Toddler Tuesday open play and Drop-Off &amp; Play Thursday, plus pop-ups from special guest teachers.</p><a href="toddler-classes.html">Explore weekly classes</a></li>
+    <li class="rise" style="--i:0"><div class="photo"><img loading="lazy" src="assets/work/hd-palette.jpg" alt="Paint palette and dot painting on a blue table"><img class="second" loading="lazy" src="assets/work/hd-red-paint.jpg" alt="Hand squeezing red paint onto a palette"></div><h3>Creative <em>Arts</em></h3><p>Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.</p><a href="art-classes.html">Explore creative arts</a></li>
+    <li class="rise" style="--i:1"><div class="photo"><img loading="lazy" src="assets/work/hd-star-stage.jpg" alt="Star stage with a microphone and balloon garland"><img class="second" loading="lazy" src="assets/work/hd-halloween.jpg" alt="White and gold pumpkin over a potion display"></div><h3>Special <em>Events</em></h3><p>Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.</p><a href="special-events.html">Explore special events</a></li>
+    <li class="rise" style="--i:2"><div class="photo"><img loading="lazy" src="assets/work/hd-columns.jpg" alt="Balloon columns in purple, black and pink"><img class="second" loading="lazy" src="assets/work/hd-wine.jpg" alt="Wine glass display with a burgundy and gold balloon garland"></div><h3>GO <em>OLV</em></h3><p>We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.</p><a href="balloons-backdrops.html">Explore GO OLV</a></li>
   </ul>
   <!-- /cms:what-we-do -->
 </section>
@@ -213,7 +219,7 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   <div class="pin">
     <h2 class="rise">Why families <em>love it</em></h2>
     <div class="panel">
-      <div class="shots" aria-hidden="true"><img src="assets/slides/playroom.jpg" style="object-position:50% 45%" loading="lazy" alt=""><img src="assets/work/private-b.jpg" style="object-position:50% 60%" loading="lazy" alt=""><img src="assets/slides/arch.jpg" style="object-position:50% 50%" loading="lazy" alt=""><img src="assets/slides/wall.jpg" style="object-position:60% 45%" loading="lazy" alt=""><img src="assets/work/private-a.jpg" style="object-position:50% 60%" loading="lazy" alt=""><img src="assets/work/balloons-f.jpg" style="object-position:50% 40%" loading="lazy" alt=""></div>
+      <div class="shots" aria-hidden="true"><img src="assets/slides/playroom.jpg" style="object-position:50% 45%" loading="lazy" alt=""><img src="assets/work/hd-mermaid.jpg" style="object-position:50% 60%" loading="lazy" alt=""><img src="assets/slides/arch.jpg" style="object-position:50% 50%" loading="lazy" alt=""><img src="assets/slides/wall.jpg" style="object-position:60% 45%" loading="lazy" alt=""><img src="assets/work/hd-tea-table.jpg" style="object-position:50% 60%" loading="lazy" alt=""><img src="assets/slides/columns.jpg" style="object-position:50% 40%" loading="lazy" alt=""></div>
       <div class="dial"><dl class="why">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="49" pathLength="1"/></svg>
         <div><dt>Play that keeps going</dt><dd>A playroom built for running, climbing and exploring, with black-light play at private parties.</dd></div>
@@ -231,13 +237,13 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
   <div class="top"><h2 class="rise" id="work-t">Parties we&rsquo;ve <em>dressed</em></h2>
     <div class="arrows"><button type="button" aria-label="Previous photos">&larr;</button><button type="button" aria-label="Next photos">&rarr;</button></div></div>
   <div class="rail" tabindex="0" role="group" aria-label="Photos of our work, scroll sideways">
-    <figure><img src="assets/work/parties-c.jpg" loading="lazy" alt="Tea party balloon backdrop with a neon Happy Birthday sign"><figcaption>Tea party birthday</figcaption></figure>
-    <figure><img src="assets/work/balloons-e.jpg" loading="lazy" alt="Magenta balloon garland under purple light"><figcaption>Magenta garland</figcaption></figure>
-    <figure><img src="assets/work/private-c.jpg" loading="lazy" alt="Stacked teacup tower surrounded by pastel balloons"><figcaption>Teacup tower</figcaption></figure>
-    <figure><img src="assets/work/parties-d.jpg" loading="lazy" alt="Red balloon garland over a wall of hearts"><figcaption>Wall of hearts</figcaption></figure>
-    <figure><img src="assets/work/special-c.jpg" loading="lazy" alt="Pumpkin and potion Halloween display"><figcaption>Halloween corner</figcaption></figure>
-    <figure><img src="assets/work/private-e.jpg" loading="lazy" alt="Pastel balloon column with roses and greenery"><figcaption>Pastels and roses</figcaption></figure>
-    <figure><img src="assets/work/parties-a.jpg" loading="lazy" alt="Strawberry birthday centerpiece on a pink table"><figcaption>Strawberry first birthday</figcaption></figure>
+    <figure><img src="assets/work/hd-teapot-neon.jpg" loading="lazy" alt="Tea party balloon backdrop with a neon Happy Birthday sign"><figcaption>Tea party birthday</figcaption></figure>
+    <figure><img src="assets/work/hd-star-stage.jpg" loading="lazy" alt="Star stage with a microphone and balloon garland"><figcaption>Star stage</figcaption></figure>
+    <figure><img src="assets/work/hd-berry-arch.jpg" loading="lazy" alt="Strawberry first birthday backdrop under a pink balloon garland"><figcaption>Strawberry first birthday</figcaption></figure>
+    <figure><img src="assets/work/hd-pearl-arch.jpg" loading="lazy" alt="Black arch with pearls, pink roses and a satin bow"><figcaption>Pearls and roses</figcaption></figure>
+    <figure><img src="assets/work/hd-mermaid.jpg" loading="lazy" alt="Mermaid backdrop with a teal, coral and purple balloon garland"><figcaption>Under the sea</figcaption></figure>
+    <figure><img src="assets/work/hd-teacups.jpg" loading="lazy" alt="Stacked teacup tower with pastel balloons and flowers"><figcaption>Teacup tower</figcaption></figure>
+    <figure><img src="assets/work/hd-mermaid-five.jpg" loading="lazy" alt="Mermaid number five centerpiece with seashells"><figcaption>Mermaid number five</figcaption></figure>
   </div>
 </section>
 
@@ -256,10 +262,10 @@ footer p a { display:inline-block; margin:0 .7em; padding:.2em 0; }
 <section class="finale">
   <h2 class="rise">Let&rsquo;s plan <em>something</em></h2>
   <p class="rise" style="--i:1">Tell us the date and the dream. We&rsquo;ll take it from there.</p>
-  <div class="row rise" style="--i:2"><a class="btn" href="contact.html">Get in touch</a><a class="btn ghost" href="https://www.instagram.com/ourlittlevillage.llc/" target="_blank" rel="noopener">See more on Instagram</a></div>
+  <p class="rise" style="--i:2"><a class="magnet" href="contact.html"><span>Get in<br>touch &rarr;</span></a></p>
 </section>
 </main>
-<footer><b>Our Little Village</b><p>1732 Victory Blvd, Staten Island, NY 10314</p><p><a href="tel:+17188891374">Call 718-889-1374</a><a href="sms:+13473278166">Text 347-327-8166</a><a href="mailto:hello@ourlittlevillage.com">hello@ourlittlevillage.com</a></p><p>&copy; 2026 Our Little Village LLC. All rights reserved. <a href="privacy.html">Privacy Policy</a></p></footer>
+<footer><b>Our Little Village</b><p>1732 Victory Blvd, Staten Island, NY 10314</p><p><a href="tel:+17188891374">Call 718-889-1374</a><a href="sms:+13473278166">Text 347-327-8166</a><a href="mailto:hello@ourlittlevillage.com">hello@ourlittlevillage.com</a><a href="https://www.instagram.com/ourlittlevillage.llc/" target="_blank" rel="noopener">Instagram</a></p><p>&copy; 2026 Our Little Village LLC. All rights reserved. <a href="privacy.html">Privacy Policy</a></p></footer>
 <script>
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = $('.hero');
@@ -287,6 +293,13 @@ if (!calm) { why.classList.add('wheel');
 
 const rail = $('.rail');
 $$('.arrows button').forEach((b, i) => b.addEventListener('click', () => rail.scrollBy({ left: (i ? 1 : -1) * ($('figure', rail).offsetWidth + 24), behavior: calm ? 'auto' : 'smooth' })));
+// Closing: on a mouse, the round button leans toward the pointer.
+const fin = $('.finale'), mag = $('.magnet'), magIn = $('span', mag);
+if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const lean = (x = 0, y = 0) => { mag.style.transform = `translate(${x * .3}px,${y * .3}px)`; magIn.style.transform = `translate(${x * .12}px,${y * .12}px)`; };
+  fin.addEventListener('mousemove', e => { const r = mag.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; Math.hypot(x, y) < 180 ? lean(x, y) : lean(); });
+  fin.addEventListener('mouseleave', () => lean());
+}
 const menu = $('.menu');
 addEventListener('click', e => menu.contains(e.target) || (menu.open = false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });

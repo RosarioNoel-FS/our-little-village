@@ -52,10 +52,10 @@ em{font-style:normal;color:var(--em);padding-right:.08em}
 .fx>:nth-child(2){animation-delay:.1s}.fx>:nth-child(3){animation-delay:.22s}.fx>:nth-child(4){animation-delay:.34s}
 @keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
 
-.stage{--p:0;position:relative;width:min(62vw,390px);aspect-ratio:9/13;margin:0 auto}
+.stage{--p:0;position:relative;width:min(62vw,390px);aspect-ratio:9/16;margin:0 auto}
 .orbit{color:var(--ring);position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;overflow:visible;transform:translate(-50%,-50%) rotate(calc(var(--p)*95deg))}
-.arch{position:absolute;inset:0;overflow:hidden;background:rgba(0,0,0,.18);box-shadow:0 30px 60px -28px rgba(0,0,0,.5);clip-path:inset(100% 0 0 0 round 999px 999px 0 0);animation:open 1.25s var(--ease) .1s forwards}
-@keyframes open{to{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}}
+.arch{position:absolute;inset:0;overflow:hidden;background:rgba(0,0,0,.18);box-shadow:0 30px 60px -28px rgba(0,0,0,.5);clip-path:inset(100% 0 0 0 round 28px);animation:open 1.25s var(--ease) .1s forwards}
+@keyframes open{to{clip-path:inset(0 0 0 0 round 28px)}}
 .arch video{width:100%;height:100%;object-fit:cover;display:block}
 .float{position:absolute;z-index:2;left:-22%;bottom:7%;width:50%;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff;border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transform:translateY(calc(var(--p)*-70px)) rotate(-7deg)}
 
@@ -128,7 +128,6 @@ em{font-style:normal;color:var(--em);padding-right:.08em}
 .gallery{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1180px;margin:0 auto;align-items:start}
 .col{display:grid;gap:12px;transform:translateY(calc(var(--p)*var(--s)*1px))}
 .col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block;background:rgba(0,0,0,.15);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
-.col img:nth-child(2n){aspect-ratio:1/1.12}
 .gallery-note{position:relative;z-index:1;text-align:center;margin-top:34px}
 .gallery-note a{color:var(--fg);font-weight:700}
 
@@ -174,7 +173,7 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 26px;max-width:1180px;margin:0 au
   .nav ul{display:flex}
   .menu{display:none}
   .phero{grid-template-columns:1.1fr .9fr;gap:60px;padding:44px 40px 110px;min-height:calc(100vh - 82px)}
-  .stage{width:min(30vw,430px)}
+  .stage{width:min(27vw,390px,calc((100vh - 190px)*.5625))}
   .statement{padding-top:128px}
   .details{padding:64px 40px 110px}
   .details+.details{padding-top:10px}
@@ -201,7 +200,7 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 26px;max-width:1180px;margin:0 au
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .fx>*,.arch{animation:none;opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 999px 999px 0 0)}
+  .fx>*,.arch{animation:none;opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 28px)}
   .reveal,.card.reveal,.card.reveal>*,.split .w>span{opacity:1;transform:none;transition:none}
   .bal svg{animation:none}
   .ribbon{-webkit-mask-image:none;mask-image:none;margin-left:0;margin-right:0}
@@ -225,3 +224,5 @@ footer div{display:flex;flex-wrap:wrap;gap:8px 26px;max-width:1180px;margin:0 au
 .pfx i.bit{border-radius:2px;height:calc(var(--s) * .45)}
 .pfx i.star{border-radius:0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 @keyframes pburst{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--rot))}}
+
+@media (max-width:479px){.nav .call{display:none}} /* Contact is in the Menu */

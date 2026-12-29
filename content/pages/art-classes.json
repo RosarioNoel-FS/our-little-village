@@ -201,29 +201,21 @@
     }
   ],
   "photo": {
-    "image": "/assets/work/art-a.jpg",
+    "image": "/assets/work/hd-mosaic.jpg",
     "alt": "Handmade colorful mosaic plate"
   },
   "gallery": [
     {
-      "image": "/assets/work/art-a.jpg",
-      "alt": "Handmade colorful mosaic plate"
+      "image": "/assets/work/hd-palette.jpg",
+      "alt": "Paint palette and dot painting on a blue table"
     },
     {
-      "image": "/assets/work/art-d.jpg",
-      "alt": "Textured snowman craft"
-    },
-    {
-      "image": "/assets/work/art-b.jpg",
+      "image": "/assets/work/hd-red-paint.jpg",
       "alt": "Hand squeezing red paint onto a palette"
     },
     {
-      "image": "/assets/work/art-c.jpg",
-      "alt": "Purple craft table set with cone hats"
-    },
-    {
-      "image": "/assets/work/art-e.jpg",
-      "alt": "Finished snowman crafts"
+      "image": "/assets/work/hd-mosaic.jpg",
+      "alt": "Handmade colorful mosaic plate"
     }
   ]
 }

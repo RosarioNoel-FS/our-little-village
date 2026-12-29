@@ -11,31 +11,12 @@
     privacy: {word:'Privacy', colors:['#c68cff','#46e8e2','#78b2ff','#ff5c97']}
   };
   var look = LOOK[document.body.getAttribute('data-theme')] || LOOK.parties;
-  var made = 0;
-
-  // left %, top %, size px, scroll speed, bob delay, hide on phones
-  function balloons(spots){
-    return spots.map(function(b, k){
-      var c = look.colors[k % look.colors.length], id = 'bal' + (made++);
-      return '<div class="bal' + (b[5] ? ' extra' : '') + '" aria-hidden="true" style="--x:' + b[0] + ';--y:' + b[1] + ';--s:' + b[2] + ';--v:' + b[3] + ';--d:' + b[4] + 's">' +
-        '<svg viewBox="0 0 100 150"><defs><radialGradient id="' + id + '" cx=".36" cy=".3" r=".82"><stop offset="0" style="stop-color:color-mix(in srgb,' + c + ' 35%,#fff)"/><stop offset=".38" style="stop-color:' + c + '"/><stop offset="1" style="stop-color:color-mix(in srgb,' + c + ' 68%,#000)"/></radialGradient></defs>' +
-        '<path d="M50 118c-2 12 6 16 2 30" fill="none" stroke="' + c + '" stroke-opacity=".6" stroke-width="1.2"/><path d="M44 121h12l-4-7h-4Z" fill="' + c + '"/>' +
-        '<ellipse cx="50" cy="58" rx="46" ry="57" fill="url(#' + id + ')"/><ellipse cx="33" cy="33" rx="9" ry="15" transform="rotate(24 33 33)" fill="#fff" opacity=".55"/></svg></div>';
-    }).join('');
-  }
 
   var hero = document.querySelector('header.panel');
-  var statement = document.querySelector('.statement');
-  var gallery = document.querySelector('.gallery-wrap');
-  if (hero) hero.insertAdjacentHTML('afterbegin', '<div class="ghost" aria-hidden="true">' + look.word + '</div>' +
-    balloons([[91,12,170,90,-2.1],[-3,66,130,-110,0,1],[46,84,95,-70,-3.4,1],[93,76,115,120,-1.2,1]]));
-  if (statement) statement.insertAdjacentHTML('afterbegin', balloons([[2,22,115,-70,-1,1],[91,14,135,70,-2.6,1]]));
-  if (gallery) gallery.insertAdjacentHTML('afterbegin', balloons([[-3,24,135,-120,-1.6,1],[94,8,155,110,-.4,1],[-2,72,100,90,-3,1],[95,64,115,-90,-2.2,1]]));
+  if (hero) hero.insertAdjacentHTML('afterbegin', '<div class="ghost" aria-hidden="true">' + look.word + '</div>');
 
-  var ways = document.querySelector('.ways-wrap');
   var visit = document.querySelector('.visit');
-  if (ways) ways.insertAdjacentHTML('afterbegin', balloons([[-3,8,150,-120,-1.2,1],[93,4,170,110,-.4,1],[-2,70,105,90,-3,1],[95,64,125,-90,-2.2,1]]));
-  if (visit) visit.insertAdjacentHTML('afterbegin', '<div class="ghost" aria-hidden="true">Visit</div>' + balloons([[92,8,160,90,-1,1],[46,84,95,-70,-2.8,1],[-3,70,120,100,-.2,1]]));
+  if (visit) visit.insertAdjacentHTML('afterbegin', '<div class="ghost" aria-hidden="true">Visit</div>');
 
   var STARS = [[50,3],[93,30],[80,86],[18,83],[6,36]];
   [].forEach.call(document.querySelectorAll('.stage'), function(stage){

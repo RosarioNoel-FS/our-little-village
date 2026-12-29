@@ -18,8 +18,8 @@ ICONS = {"text": '<path d="M12 18h76a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H40L22 92V76H
 TILES = [("Text", "347-327-8166", "Send us a text", TEXT, "#ffbe1f", "#2a1a05", "s3", "text", []),
          ("Call", "718-889-1374", "Give us a call", CALL, "#a80f4c", "#fff", "s3", "call", []),
          ("Email", "hello@ourlittlevillage.com", "Write to us", "mailto:hello@ourlittlevillage.com", "#5228c4", "#fff", "mail s2", "mail", []),
-         ("Instagram", "@ourlittlevillage.llc", "See our latest work", INSTA, "#ffc9dc", "#3f0f2c", "s4 has-fan", "", ["balloons-a", "parties-a", "private-c"]),
-         ("Classes", "Ask about toddler or art classes", "Text us to sign up", TEXT, "#ffe9a8", "#053f3c", "s6 has-fan", "", ["art-a", "toddler-a", "art-b"])]
+         ("Instagram", "@ourlittlevillage.llc", "See our latest work", INSTA, "#ffc9dc", "#3f0f2c", "s4 has-fan", "", ["hd-columns", "hd-berry-table", "hd-teacups"]),
+         ("Classes", "Ask about toddler or art classes", "Text us to sign up", TEXT, "#ffe9a8", "#053f3c", "s6 has-fan", "", ["hd-palette", "hd-shapes", "hd-red-paint"])]
 
 # Page order (also the "Next:" chain) and each page's locked color theme / video. Not editable in the CMS.
 ORDER = [("parties.html", "parties"), ("private-events.html", "private"), ("toddler-classes.html", "toddler"),
@@ -153,7 +153,7 @@ def what_we_do(d):
     out = '  <h2 class="rise">%s</h2>\n  <p class="lede rise" style="--i:1">%s</p>\n  <ul class="cards">\n' % (em(d["heading"]), e(d["intro"]))
     for n, (file, clip) in enumerate(ORDER):
         c = d["panels"][clip]
-        out += ('    <li class="rise" style="--i:%d"><div class="arch"><img loading="lazy" src="%s" alt="%s"><img class="second" loading="lazy" src="%s" alt="%s"></div>'
+        out += ('    <li class="rise" style="--i:%d"><div class="photo"><img loading="lazy" src="%s" alt="%s"><img class="second" loading="lazy" src="%s" alt="%s"></div>'
                 '<h3>%s</h3><p>%s</p><a href="%s">%s</a></li>\n') % (
             n % 3, img(c["photo_1"]["image"]), e(c["photo_1"]["alt"]), img(c["photo_2"]["image"]), e(c["photo_2"]["alt"]),
             em(c["heading"]), e(c["text"]), file, e(c["button"]))
@@ -251,7 +251,7 @@ def contact_page():
   </div>
   <div class="stage">
     <div class="arch"><video muted loop playsinline preload="none" poster="assets/work/parties.jpg" data-src="assets/work/parties.mp4" aria-hidden="true"></video></div>
-    <img class="float" src="assets/work/balloons-a.jpg" alt="Two balloon columns in purple, black and pink">
+    <img class="float" src="assets/work/hd-columns.jpg" alt="Two balloon columns in purple, black and pink">
   </div>
 </section>
 </header>
@@ -260,7 +260,7 @@ def contact_page():
 <section class="visit panel" id="visit"><div class="visit-in">
   <div class="stage">
     <div class="arch"><img loading="lazy" src="assets/slides/playroom.jpg" alt="The playroom at Our Little Village, with a painted sky mural, playhouse and green turf"></div>
-    <img class="float" loading="lazy" src="assets/work/private-b.jpg" alt="Event room with pink tables and a draped ceiling">
+    <img class="float" loading="lazy" src="assets/work/hd-tea-table.jpg" alt="Tea party table with a teacup centerpiece and cupcakes">
   </div>
   <div class="reveal">
     <h2>Come see <em>the village.</em></h2>

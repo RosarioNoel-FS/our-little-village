@@ -7,12 +7,12 @@
       "text": "Luxury three-hour packages with the whole venue, or play-packed parties built around the kids.",
       "button": "Explore parties",
       "photo_1": {
-        "image": "/assets/work/parties-a.jpg",
-        "alt": "Strawberry-themed birthday centerpiece on a pink table"
+        "image": "/assets/work/hd-berry-arch.jpg",
+        "alt": "Strawberry first birthday backdrop under a pink balloon garland"
       },
       "photo_2": {
-        "image": "/assets/work/parties-b.jpg",
-        "alt": "Teacup tower centerpiece with spring flowers"
+        "image": "/assets/work/hd-berry-table.jpg",
+        "alt": "Strawberry birthday centerpiece on a pink table"
       }
     },
     "private": {
@@ -20,12 +20,12 @@
       "text": "Private playdates, themed specialty playdates and all-inclusive adults’ nights. Zero stress, zero mess.",
       "button": "Explore private events",
       "photo_1": {
-        "image": "/assets/work/private-a.jpg",
-        "alt": "Tea party table setting with roses and a sprinkled donut"
+        "image": "/assets/work/hd-tea-table.jpg",
+        "alt": "Tea party table with a teacup centerpiece and cupcakes"
       },
       "photo_2": {
-        "image": "/assets/work/private-b.jpg",
-        "alt": "Event room with pink dressed tables and draped ceiling"
+        "image": "/assets/work/hd-pearl-arch.jpg",
+        "alt": "Black arch with pearls, pink roses and a satin bow"
       }
     },
     "toddler": {
@@ -33,12 +33,12 @@
       "text": "Toddler Tuesday open play and Drop-Off & Play Thursday, plus pop-ups from special guest teachers.",
       "button": "Explore weekly classes",
       "photo_1": {
-        "image": "/assets/work/toddler-a.jpg",
-        "alt": "Brightly colored wooden building blocks"
+        "image": "/assets/work/hd-shapes.jpg",
+        "alt": "Colorful craft sticks and shape cards on a class table"
       },
       "photo_2": {
-        "image": "/assets/work/screenshot-2026-11-12-at-25821-pm.png",
-        "alt": "Colorful paper confetti"
+        "image": "/assets/work/hd-playroom.jpg",
+        "alt": "The playroom with a painted sky, playhouse and green turf"
       }
     },
     "art": {
@@ -46,12 +46,12 @@
       "text": "Real studio techniques for kids, teens and adults: Little Artists, Jr. Artists and 1:1 portfolio prep.",
       "button": "Explore creative arts",
       "photo_1": {
-        "image": "/assets/work/art-b.jpg",
-        "alt": "Hand squeezing red paint onto a palette"
+        "image": "/assets/work/hd-palette.jpg",
+        "alt": "Paint palette and dot painting on a blue table"
       },
       "photo_2": {
-        "image": "/assets/work/art-a.jpg",
-        "alt": "Handmade colorful mosaic plate"
+        "image": "/assets/work/hd-red-paint.jpg",
+        "alt": "Hand squeezing red paint onto a palette"
       }
     },
     "special": {
@@ -59,12 +59,12 @@
       "text": "Ticketed community events all year, from The Great Egg Hunt to Moms’ Night Out.",
       "button": "Explore special events",
       "photo_1": {
-        "image": "/assets/work/special-e.jpg",
-        "alt": "Rock-themed guitar backdrop"
+        "image": "/assets/work/hd-star-stage.jpg",
+        "alt": "Star stage with a microphone and balloon garland"
       },
       "photo_2": {
-        "image": "/assets/work/special-b.jpg",
-        "alt": "Giant wine glass display with a burgundy and gold balloon garland"
+        "image": "/assets/work/hd-halloween.jpg",
+        "alt": "White and gold pumpkin over a potion display"
       }
     },
     "balloons": {
@@ -72,12 +72,12 @@
       "text": "We bring the magic to you: backdrops, balloon work, centerpieces and favors at your home or venue, plus signature gifts.",
       "button": "Explore GO OLV",
       "photo_1": {
-        "image": "/assets/work/balloons-a.jpg",
-        "alt": "Two balloon columns in purple, black and pink"
+        "image": "/assets/work/hd-columns.jpg",
+        "alt": "Balloon columns in purple, black and pink"
       },
       "photo_2": {
-        "image": "/assets/work/balloons-b.jpg",
-        "alt": "Peach, olive and gold balloon arch in a doorway"
+        "image": "/assets/work/hd-wine.jpg",
+        "alt": "Wine glass display with a burgundy and gold balloon garland"
       }
     }
   }

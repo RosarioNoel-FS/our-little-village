@@ -144,33 +144,33 @@
     }
   ],
   "photo": {
-    "image": "/assets/work/private-a.jpg",
-    "alt": "Tea party table setting with roses"
+    "image": "/assets/work/hd-tea-table.jpg",
+    "alt": "Tea party table with a teacup centerpiece and cupcakes"
   },
   "gallery": [
     {
-      "image": "/assets/work/private-c.jpg",
-      "alt": "Stacked teacup tower with pastel balloons"
+      "image": "/assets/work/hd-teacups.jpg",
+      "alt": "Stacked teacup tower with pastel balloons and flowers"
     },
     {
-      "image": "/assets/work/private-a.jpg",
-      "alt": "Table setting with roses and a sprinkled donut"
+      "image": "/assets/work/hd-pearl-arch.jpg",
+      "alt": "Black arch with pearls, pink roses and a satin bow"
     },
     {
-      "image": "/assets/work/private-d.jpg",
-      "alt": "Floral plate with decorated treats"
+      "image": "/assets/work/hd-teapot-flowers.jpg",
+      "alt": "White teapot on a cake of pink flowers"
     },
     {
-      "image": "/assets/work/private-e.jpg",
-      "alt": "Pastel balloon column with roses and greenery"
+      "image": "/assets/work/hd-mermaid-tail.jpg",
+      "alt": "Mermaid tail centerpiece on a sequin runner"
     },
     {
-      "image": "/assets/work/private-b.jpg",
-      "alt": "Event room with pink tables and a draped ceiling"
+      "image": "/assets/work/hd-tea-table.jpg",
+      "alt": "Tea party table with a teacup centerpiece and cupcakes"
     },
     {
-      "image": "/assets/work/parties-b.jpg",
-      "alt": "Teacup centerpiece with spring flowers"
+      "image": "/assets/work/hd-mermaid.jpg",
+      "alt": "Mermaid backdrop with a teal, coral and purple balloon garland"
     }
   ]
 }

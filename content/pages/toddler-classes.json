@@ -122,29 +122,21 @@
     }
   ],
   "photo": {
-    "image": "/assets/work/toddler-a.jpg",
-    "alt": "Brightly colored wooden blocks"
+    "image": "/assets/work/hd-shapes.jpg",
+    "alt": "Colorful craft sticks and shape cards on a class table"
   },
   "gallery": [
     {
+      "image": "/assets/work/hd-shapes.jpg",
+      "alt": "Colorful craft sticks and shape cards on a class table"
+    },
+    {
+      "image": "/assets/work/hd-playroom.jpg",
+      "alt": "The playroom with a painted sky, playhouse and green turf"
+    },
+    {
       "image": "/assets/work/toddler-a.jpg",
       "alt": "Colorful wooden building blocks"
-    },
-    {
-      "image": "/assets/work/toddler-d.jpg",
-      "alt": "Sensory bin with a toy shark and rubber ducks"
-    },
-    {
-      "image": "/assets/work/toddler-c.jpg",
-      "alt": "Hand scooping blue sensory material"
-    },
-    {
-      "image": "/assets/work/toddler-e.jpg",
-      "alt": "Play tunnel and painted activity mats"
-    },
-    {
-      "image": "/assets/work/toddler-b.jpg",
-      "alt": "Pink rice in a sensory bin"
     }
   ]
 }

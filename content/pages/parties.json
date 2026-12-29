@@ -108,33 +108,33 @@
     }
   ],
   "photo": {
-    "image": "/assets/work/parties-a.jpg",
-    "alt": "Strawberry-themed birthday centerpiece"
+    "image": "/assets/work/hd-berry-table.jpg",
+    "alt": "Strawberry birthday centerpiece on a pink table"
   },
   "gallery": [
     {
-      "image": "/assets/work/parties-c.jpg",
+      "image": "/assets/work/hd-berry-arch.jpg",
+      "alt": "Strawberry first birthday backdrop under a pink balloon garland"
+    },
+    {
+      "image": "/assets/work/hd-mermaid.jpg",
+      "alt": "Mermaid backdrop with a teal, coral and purple balloon garland"
+    },
+    {
+      "image": "/assets/work/hd-teapot-neon.jpg",
       "alt": "Tea party balloon backdrop with a neon Happy Birthday sign"
     },
     {
-      "image": "/assets/work/parties-a.jpg",
-      "alt": "Strawberry birthday centerpiece on a pink table"
+      "image": "/assets/work/hd-mermaid-five.jpg",
+      "alt": "Mermaid number five centerpiece with seashells"
     },
     {
-      "image": "/assets/work/parties-d.jpg",
-      "alt": "Red balloon garland over a wall of hearts"
+      "image": "/assets/work/hd-berry-one.jpg",
+      "alt": "Strawberry patch centerpiece with a red ONE sign"
     },
     {
-      "image": "/assets/work/parties-b.jpg",
-      "alt": "Teacup centerpiece with spring flowers"
-    },
-    {
-      "image": "/assets/work/balloons-d.jpg",
-      "alt": "Close-up of a strawberry balloon display"
-    },
-    {
-      "image": "/assets/work/private-c.jpg",
-      "alt": "Stacked teacup tower surrounded by pastel balloons"
+      "image": "/assets/work/hd-shell-favors.jpg",
+      "alt": "Seashell favor boxes on a teal table"
     }
   ]
 }

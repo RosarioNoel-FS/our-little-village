@@ -91,33 +91,33 @@
     }
   ],
   "photo": {
-    "image": "/assets/work/balloons-a.jpg",
-    "alt": "Two balloon columns in purple, black and pink"
+    "image": "/assets/work/hd-columns.jpg",
+    "alt": "Balloon columns in purple, black and pink"
   },
   "gallery": [
     {
-      "image": "/assets/work/balloons-a.jpg",
-      "alt": "Balloon columns in purple, black and pink"
-    },
-    {
-      "image": "/assets/work/balloons-f.jpg",
-      "alt": "Green and white twisted balloon arch"
-    },
-    {
-      "image": "/assets/work/balloons-b.jpg",
+      "image": "/assets/work/hd-arch.jpg",
       "alt": "Peach, olive and gold balloon arch"
     },
     {
-      "image": "/assets/work/balloons-c.jpg",
-      "alt": "Silver and burgundy balloons with disco balls"
+      "image": "/assets/work/hd-berry-arch.jpg",
+      "alt": "Strawberry first birthday backdrop under a pink balloon garland"
     },
     {
-      "image": "/assets/work/balloons-e.jpg",
-      "alt": "Magenta balloon garland under purple light"
+      "image": "/assets/work/hd-columns.jpg",
+      "alt": "Balloon columns in purple, black and pink"
     },
     {
-      "image": "/assets/work/special-b.jpg",
-      "alt": "Wine glass display with a burgundy and gold garland"
+      "image": "/assets/work/hd-mermaid.jpg",
+      "alt": "Mermaid backdrop with a teal, coral and purple balloon garland"
+    },
+    {
+      "image": "/assets/work/hd-teapot-neon.jpg",
+      "alt": "Tea party balloon backdrop with a neon Happy Birthday sign"
+    },
+    {
+      "image": "/assets/work/hd-wine.jpg",
+      "alt": "Wine glass display with a burgundy and gold balloon garland"
     }
   ]
 }

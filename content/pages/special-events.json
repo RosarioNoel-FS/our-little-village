@@ -130,29 +130,21 @@
     }
   ],
   "photo": {
-    "image": "/assets/work/special-b.jpg",
-    "alt": "Giant wine glass display with a balloon garland"
+    "image": "/assets/work/hd-halloween.jpg",
+    "alt": "White and gold pumpkin over a potion display"
   },
   "gallery": [
     {
-      "image": "/assets/work/special-a.jpg",
-      "alt": "Glitter guitar display with balloons"
+      "image": "/assets/work/hd-star-stage.jpg",
+      "alt": "Star stage with a microphone and balloon garland"
     },
     {
-      "image": "/assets/work/special-c.jpg",
-      "alt": "Pumpkin and potion Halloween display"
+      "image": "/assets/work/hd-wine.jpg",
+      "alt": "Wine glass display with a burgundy and gold balloon garland"
     },
     {
-      "image": "/assets/work/special-b.jpg",
-      "alt": "Wine glass display with a burgundy and gold garland"
-    },
-    {
-      "image": "/assets/work/special-d.jpg",
-      "alt": "Holiday table with red and white stripes"
-    },
-    {
-      "image": "/assets/work/special-e.jpg",
-      "alt": "Rock-themed guitar backdrop"
+      "image": "/assets/work/hd-halloween.jpg",
+      "alt": "White and gold pumpkin over a potion display"
     }
   ]
 }
