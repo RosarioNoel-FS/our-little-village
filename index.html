@@ -283,10 +283,10 @@ if (!calm && (!location.hash || location.hash === '#top') && matchMedia('(min-wi
   root.classList.add('opening', 'film');
   const slow = setTimeout(skip, 4000);   // still not playing: straight to the site
   film.addEventListener('playing', () => clearTimeout(slow));
-  film.addEventListener('timeupdate', () => film.duration - film.currentTime < 1.3 && words());
+  film.addEventListener('timeupdate', () => film.duration - film.currentTime < 1 && words());
   film.addEventListener('ended', skip);
   film.poster = 'assets/opening/curtain.jpg'; film.src = 'assets/opening/curtain.mp4';
-  film.defaultPlaybackRate = film.playbackRate = 1.75;   // the 4.7s clip plays in about 3s
+  film.defaultPlaybackRate = film.playbackRate = 1.5;   // the 4.3s clip plays in about 3s
   film.play().catch(skip);
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
 }
